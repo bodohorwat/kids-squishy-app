@@ -133,7 +133,7 @@ html[data-theme="dark"] .topbar{background:rgba(30,26,22,.9)}
 /* ── summary ─────────────────────────────── */
 .summary{
   margin-top:16px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
   background:var(--surface);border:1px solid var(--line);
   border-radius:26px;padding:14px 6px;box-shadow:var(--shadow);
 }
@@ -363,6 +363,83 @@ html[data-theme="dark"] .tab-center .orb{background:linear-gradient(160deg,#3A32
 .toast.show{opacity:1;transform:translate(-50%,0)}
 body.sheet-open .toast{bottom:auto;top:16px;transform:translate(-50%,-10px)}
 body.sheet-open .toast.show{transform:translate(-50%,0)}
+/* ── 🎁 쿠폰 보관함 ──────────────────────── */
+.path-wide{grid-column:1 / -1;min-height:116px;background:linear-gradient(135deg,#FFF4DC 0%,#FDEAE2 52%,#F2E9F9 100%);border-color:#F1DEC3}
+html[data-theme="dark"] .path-wide{background:linear-gradient(135deg,#3A3020 0%,#382A28 52%,#302A3F 100%);border-color:#4A3D28}
+.path-wide .path-mid{align-items:center}
+@media (min-width:700px){.path-wide{min-height:124px}}
+.coupon-badge{
+  display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+  font-size:10.6px;font-weight:800;color:#B4583F;background:rgba(255,255,255,.82);
+  border-radius:999px;padding:3px 8px;white-space:nowrap;
+}
+html[data-theme="dark"] .coupon-badge{background:rgba(0,0,0,.28);color:#F2A395}
+.coupon-badge[hidden]{display:none}
+.coupon-section{margin-top:20px;scroll-margin-top:70px}
+.coupon-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coupon-back{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.coupon-lead{margin:10px 0 0;font-size:12.6px;line-height:1.6;color:var(--ink-2)}
+.coupon-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.coupon-add{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:14px;
+  background:var(--ink);color:var(--surface);font-size:13px;font-weight:800;
+  box-shadow:0 8px 20px rgba(120,90,60,.18);
+}
+.coupon-add:active{transform:scale(.98)}
+.coupon-sum{font-size:11.6px;font-weight:700;color:var(--ink-3)}
+.coupon-sum b{color:var(--ink-2);font-weight:800}
+.coupon-grid{display:grid;gap:10px;margin-top:12px}
+@media (min-width:640px){.coupon-grid{grid-template-columns:1fr 1fr;gap:12px}}
+.coup{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:20px;padding:14px 14px 13px;border:1px solid var(--line);
+  background:var(--surface);box-shadow:var(--shadow-sm);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.coup:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.coup.tone-mint{background:var(--mint);border-color:var(--mint-line)}
+.coup.tone-butter{background:var(--butter);border-color:var(--butter-line)}
+.coup.tone-lilac{background:var(--lilac);border-color:var(--lilac-line)}
+.coup.tone-coral{background:var(--coral);border-color:var(--coral-line)}
+.coup.tone-sky{background:var(--sky);border-color:var(--sky-line)}
+.coup.is-used{opacity:.6;filter:saturate(.55)}
+.coup.is-soon{box-shadow:0 0 0 2px rgba(210,112,63,.38), var(--shadow-sm)}
+.coup-top{display:flex;align-items:center;gap:6px}
+.coup-brand{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.coup-dday{flex:none;font-variant-numeric:tabular-nums}
+.coup-name{margin:7px 0 0;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.coup.is-used .coup-name{text-decoration:line-through;color:var(--ink-3)}
+.coup-benefit{margin:4px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.coup-meta{margin:7px 0 0;font-size:11.2px;color:var(--ink-3);line-height:1.45}
+.coup-memo{margin:6px 0 0;font-size:11.8px;line-height:1.55;color:var(--ink-2)}
+.coup-actions{display:flex;gap:6px;margin-top:auto;padding-top:12px}
+.coup-toggle{
+  flex:1;padding:9px 10px;border-radius:12px;font-size:12px;font-weight:800;color:var(--ink);
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);
+}
+html[data-theme="dark"] .coup-toggle{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.08)}
+.coup-toggle[aria-pressed="true"]{background:var(--ok);color:#FFFCF7;border-color:var(--ok)}
+.coup-del{
+  flex:none;width:38px;border-radius:12px;font-size:13px;font-weight:800;color:var(--coral-ink);
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);
+}
+html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.06)}
+.coup-foot-note{margin-top:14px;font-size:11.3px;line-height:1.65;color:var(--ink-3)}
+/* 쿠폰 추가 폼 */
+.coupon-form{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.coupon-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.coupon-form .lbl{font-size:12px;font-weight:800;color:var(--ink-2)}
+.coupon-form .lbl em{font-style:normal;color:var(--coral-ink)}
+.coupon-form input{
+  width:100%;padding:11px 12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);
+  font-size:14px;outline:none;color:var(--ink);
+}
+.coupon-form input:focus{border-color:#D8C6AC;box-shadow:0 0 0 4px rgba(214,190,155,.18)}
+.form-err{margin:0;font-size:12px;font-weight:700;color:var(--coral-ink)}
+.form-actions{display:flex;gap:8px;margin-top:4px}
+.form-actions button{flex:1;padding:12px;border-radius:14px;font-size:13.5px;font-weight:800}
+.btn-ghost{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.btn-primary{background:var(--ink);color:var(--surface);box-shadow:0 8px 20px rgba(120,90,60,.18)}
 .updated{margin-top:6px;font-size:11.5px;color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -444,6 +521,11 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
       <span class="stat-num" data-count="waiting">14</span>
       <span class="stat-lbl">대기·관심</span>
     </button>
+    <button class="stat" id="couponStatBtn" data-jump="coupons" aria-label="쿠폰 보관함 열기">
+      <span class="stat-ico i-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"/><path d="M2 8h20v4H2z"/><path d="M12 8v13"/><path d="M12 8S9.5 3 7 3a2.6 2.6 0 0 0 0 5z"/><path d="M12 8s2.5-5 5-5a2.6 2.6 0 0 1 0 5z"/></svg></span>
+      <span class="stat-num" id="couponStatNum">0</span>
+      <span class="stat-lbl">쿠폰 임박</span>
+    </button>
   </section>
 
   <section class="paths" aria-label="분야별 바로가기">
@@ -468,6 +550,26 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
       <span class="path-mid"><span class="path-desc">말랑이 앱 배포, CCTV 뷰어, 블로그까지.</span><span class="path-emoji-art">🎨</span></span>
       <span class="path-foot"><span class="path-btn">관심사 보기 →</span><span class="path-count">10</span></span>
     </button>
+    <button class="path path-wide" data-jump="coupons">
+      <span class="path-top"><span class="path-emoji">🎁</span>쿠폰 보관함<span class="coupon-badge" id="couponBadge" hidden>임박 0</span></span>
+      <span class="path-mid"><span class="path-desc">받은 쿠폰과 상품권을 만료 전에 쓰도록 모아 두었어요. 기프티콘도 직접 넣을 수 있어요.</span><span class="path-emoji-art">🎟️</span></span>
+      <span class="path-foot"><span class="path-btn">쿠폰 열어보기 →</span><span class="path-count" id="couponPathCount">7장</span></span>
+    </button>
+  </section>
+
+  <section class="coupon-section" id="couponSection" hidden aria-label="쿠폰 보관함">
+    <div class="coupon-head">
+      <button class="coupon-back" id="couponBack" type="button">← 챙기는 일로</button>
+      <h2 class="list-title">🎁 쿠폰 보관함 <span id="couponCount">0장</span></h2>
+    </div>
+    <p class="coupon-lead">만료일이 가까운 순서로 보여드려요. 쓴 쿠폰은 한 번에 ‘사용 완료’로 바꿀 수 있고, 카톡 기프티콘·종이 쿠폰도 직접 넣어 두세요.</p>
+    <div class="coupon-tools">
+      <button class="coupon-add" id="couponAddBtn" type="button">＋ 쿠폰 추가</button>
+      <span class="coupon-sum" id="couponSummary"></span>
+    </div>
+    <div class="coupon-grid" id="couponGrid"></div>
+    <div class="empty" id="couponEmpty" hidden>아직 넣어 둔 쿠폰이 없어요. ‘＋ 쿠폰 추가’로 기프티콘도 넣어 보세요.</div>
+    <p class="coup-foot-note">쿠폰 번호·PIN·바코드는 저장하지 않아요. 쓸 때는 해당 앱이나 메일에서 직접 확인해 주세요. 추가한 쿠폰은 이 브라우저에만 저장되고, 쌩성한 기록은 메뉴에서 지울 수 있어요.</p>
   </section>
 
   <section class="list-section" id="listSection">
@@ -485,8 +587,8 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
 
   <footer class="foot">
     <b>알랑 오피스</b> · 고스트맨 님 전용 종합 대시보드<br>
-    기준 2026-11-30 13:20 · 매일 아침 브리핑 뒤 자동으로 최신화됩니다.<br>
-    주소·아이 이름·계좌·예약번호 같은 민감한 정보는 표시하지 않았어요.
+    기준 2026-11-30 13:50 · 매일 아침 브리핑 뒤 자동으로 최신화됩니다.<br>
+    주소·아이 이름·계좌·예약번호 같은 민감한 정보와 쿠폰 번호·PIN은 표시하지 않았어요.
   </footer>
 </div>
 
@@ -522,6 +624,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
     <button class="dnav" data-jump="cat:finance">💳 금융·기한·보안 <em id="d-finance">14</em></button>
     <button class="dnav" data-jump="cat:shopping">📦 쇼핑·택배·반품 <em id="d-shopping">6</em></button>
     <button class="dnav" data-jump="cat:interest">🎯 관심사·프로젝트 <em id="d-interest">10</em></button>
+    <button class="dnav" data-jump="coupons">🎁 쿠폰 보관함 <em id="d-coupon">8</em></button>
     <button class="dnav" data-jump="waiting">⏳ 내 차례 대기 <em id="d-wait">14</em></button>
     <button class="dnav" data-jump="done">✅ 완료·정착 <em id="d-done">11</em></button>
   </nav>
@@ -529,6 +632,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
     <a class="link-item" href="https://github.com/bodohorwat/kids-squishy-app" target="_blank" rel="noopener">말랑이 앱 저장소</a>
     <a class="link-item" href="https://blog.naver.com/cheolist" target="_blank" rel="noopener">블로그 하루하루</a>
     <button class="mini-btn" id="resetChecks">체크 기록 지우기</button>
+    <button class="mini-btn" id="resetCoupons">쿠폰 사용 표시 지우기</button>
     <span>체크 표시는 이 브라우저에만 저장돼요.</span>
   </div>
 </aside>
@@ -547,6 +651,32 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   </div>
   <div class="sheet-pills" id="sheetPills"></div>
   <div id="sheetBody"></div>
+</div>
+
+<div class="sheet" id="couponSheet" role="dialog" aria-modal="true" aria-labelledby="couponFormTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div class="sheet-emoji">🎁</div>
+    <div>
+      <h3 class="sheet-title" id="couponFormTitle">쿠폰 추가</h3>
+      <p class="sheet-sub">카톡 기프티콘·종이 쿠폰도 이름만 적어 두세요</p>
+    </div>
+    <button class="sheet-close" id="couponFormClose" aria-label="닫기">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <form class="coupon-form" id="couponForm">
+    <label><span class="lbl">쿠폰 이름 <em>*</em></span><input name="name" maxlength="40" placeholder="예: 스타벅스 아메리카노" autocomplete="off"></label>
+    <label><span class="lbl">사용처</span><input name="brand" maxlength="30" placeholder="예: 스타벅스 · 카톡 선물함" autocomplete="off"></label>
+    <label><span class="lbl">혜택·금액</span><input name="benefit" maxlength="24" placeholder="예: 4,500원 · 1+1" autocomplete="off"></label>
+    <label><span class="lbl">만료일</span><input name="due" type="date"></label>
+    <label><span class="lbl">메모</span><input name="memo" maxlength="60" placeholder="예: 생일 선물 받은 것" autocomplete="off"></label>
+    <p class="form-err" id="couponFormErr" hidden>쿠폰 이름을 적어 주세요.</p>
+    <div class="form-actions">
+      <button type="button" class="btn-ghost" id="couponCancel">취소</button>
+      <button type="submit" class="btn-primary">저장하기</button>
+    </div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -568,6 +698,99 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
     interest:{label:"관심사·프로젝트", color:"#D5796A"},
     career:{label:"직무·참고", color:"#6E93B8"}
   };
+
+  /* 쿠폰 보관함 데이터 — build.py가 work/dashboard/coupons.json 내용을 넣는다.
+     공개 저장소에 올라가므로 쿠폰 번호·PIN·바코드는 넣지 않는다. */
+  var COUPONS = [
+  {
+    "id": "c-happy",
+    "name": "해피포인트 소멸 예정 포인트",
+    "brand": "해피포인트 (파리바게뜨·배스킨라빈스 등)",
+    "benefit": "1,968P",
+    "due": "2026-11-30",
+    "src": "네이버 메일 11/10 안내",
+    "memo": "이번 달 말 영업 종료 때 자동 소멸 · 해피포인트 앱에서 사용",
+    "tone": "coral",
+    "status": "available"
+  },
+  {
+    "id": "c-miryang",
+    "name": "밀양 반값여행 환급상품권",
+    "brand": "밀양팜 · e경남몰 · 밀양 가맹점",
+    "benefit": "지역사랑상품권 (금액 미확인)",
+    "due": "2026-12-31",
+    "src": "밀양시 안내 · 비플페이 PIN 재발송 12/1 마감",
+    "memo": "PIN 미등록이면 12/1까지 홈페이지 문의로 재발송 신청 · 밀양팜 비회원 주문서에서 제로페이 결제·전국 택배 가능",
+    "tone": "butter",
+    "status": "available"
+  },
+  {
+    "id": "c-geochang",
+    "name": "거창 반값여행 모바일 상품권",
+    "brand": "거창몰 · 거창 가맹점",
+    "benefit": "지역사랑상품권 (금액 미확인)",
+    "due": "2026-12-31",
+    "src": "거창군 안내",
+    "memo": "거창몰은 주문 전 고객센터 055-940-8995에 제로페이 결제 여부 확인 · 선물하기·현금 환불 불가",
+    "tone": "mint",
+    "status": "available"
+  },
+  {
+    "id": "c-ali-coupon",
+    "name": "알리익스프레스 배상 쿠폰",
+    "brand": "AliExpress 전 품목",
+    "benefit": "₩5,921",
+    "due": "2026-12-19",
+    "src": "네이버 메일 11/20 · 계정 > 쿠폰",
+    "memo": "발급 후 30일 유효 · 거의 모든 상품에 적용",
+    "tone": "lilac",
+    "status": "available"
+  },
+  {
+    "id": "c-ali-bonus",
+    "name": "알리 패스트리펀드 보너스",
+    "brand": "AliExpress",
+    "benefit": "₩16,875",
+    "due": null,
+    "src": "네이버 메일 11/9 · 앱 보너스 잔액",
+    "memo": "만료일 안내가 없어 앱에서 잔액·유효기간 확인 필요",
+    "tone": "sky",
+    "status": "available"
+  },
+  {
+    "id": "c-kucoin-trial",
+    "name": "KuCoin 선물 체험펀드",
+    "brand": "KuCoin 선물",
+    "benefit": "10 USDT",
+    "due": null,
+    "src": "Gmail 11/28 · 앱 My Rewards",
+    "memo": "받은 뒤 활성화해야 쓸 수 있음 · 만료일은 앱에서 확인",
+    "tone": "mint",
+    "status": "available"
+  },
+  {
+    "id": "c-kucoin-pack",
+    "name": "KuCoin 쿠폰팩",
+    "brand": "KuCoin",
+    "benefit": "쿠폰팩 (내역 앱 확인)",
+    "due": null,
+    "src": "Gmail 11/28 · 앱 My Rewards",
+    "memo": "쿠폰별 조건·만료일이 달라 앱에서 하나씩 확인",
+    "tone": "lilac",
+    "status": "available"
+  },
+  {
+    "id": "c-naverpay",
+    "name": "네이버페이 포인트",
+    "brand": "네이버페이",
+    "benefit": "18,847원",
+    "due": null,
+    "src": "2026-11-14 확인",
+    "memo": "소멸 예정일은 확인되지 않음 · Npay 앱에서 잔액·소멸 예정 확인",
+    "tone": "butter",
+    "status": "available"
+  }
+];
 
   var ITEMS = [
     /* ───────── 자동 루틴·알림 ───────── */
@@ -650,7 +873,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
      t:"알리 ₩5,921 쿠폰", sub:"11/19 발급 · 12/19까지",
      det:["알리 반품 환불이 끝나고 11/19에 발급된 ₩5,921 쿠폰만 남아 있어요(30일 유효, 12/19까지).",
           "미결제 3건은 11/17에 자동 종료됐어요."],
-     next:"쓸 물건이 있으면 골라 드릴까요?",
+     next:"🎁 쿠폰 보관함에 넣어 두었어요. 쓸 물건이 있으면 골라 드릴까요?",
      checks:[], files:[], links:[]},
 
     {id:"s4", cat:"shopping", e:"👕", status:"waiting",
@@ -1171,6 +1394,8 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   }
 
   function applyJump(key){
+    hideCoupons();
+    if(key === "coupons"){ showCoupons(); return; }
     if(key === "all"){ view.cat="all"; view.status="all"; }
     else if(key === "due"){ view.cat="all"; view.status="due"; }
     else if(key === "waiting"){ view.cat="all"; view.status="waiting"; }
@@ -1190,6 +1415,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
     t.addEventListener("click", function(){
       var k = t.getAttribute("data-tab");
       if(k === "today"){ openToday(); return; }
+      hideCoupons();
       if(k === "home"){ view.cat="all"; view.status="all"; }
       if(k === "due"){ view.cat="all"; view.status="due"; }
       if(k === "routine"){ view.cat="routine"; view.status="all"; }
@@ -1238,10 +1464,11 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   });
 
   document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  overlay.addEventListener("click", function(){ closeSheet(); closeDrawer(); });
+  overlay.addEventListener("click", function(){ closeSheet(); closeCouponForm(); closeDrawer(); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
-      if(!sheet.hidden) closeSheet();
+      if(couponSheet && !couponSheet.hidden) closeCouponForm();
+      else if(!sheet.hidden) closeSheet();
       else if(drawer.classList.contains("show")) closeDrawer();
     }
   });
@@ -1261,6 +1488,223 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   }
   themeBtn.addEventListener("click", function(){
     applyTheme(store.theme === "dark" ? "light" : "dark");
+  });
+
+  /* ── 🎁 쿠폰 보관함 ─────────────────── */
+  var couponMode = false;
+  var couponSection = document.getElementById("couponSection");
+  var couponGrid = document.getElementById("couponGrid");
+  var couponEmpty = document.getElementById("couponEmpty");
+  var couponSheet = document.getElementById("couponSheet");
+  var couponForm = document.getElementById("couponForm");
+  var COUPON_TONES = ["mint","butter","lilac","coral","sky"];
+
+  function couponStore(){
+    if(!store.coupons || typeof store.coupons !== "object") store.coupons = {};
+    if(!store.coupons.used || typeof store.coupons.used !== "object") store.coupons.used = {};
+    if(!Array.isArray(store.coupons.custom)) store.coupons.custom = [];
+    return store.coupons;
+  }
+
+  function couponList(){
+    var cs = couponStore();
+    var base = (COUPONS || []).map(function(c){
+      return {id:c.id, name:c.name, brand:c.brand||"", benefit:c.benefit||"", due:c.due||null,
+              src:c.src||"", memo:c.memo||"", tone:c.tone||"mint", base:true, baseStatus:c.status||"available"};
+    });
+    var mine = cs.custom.map(function(c, i){
+      return {id:c.id, name:c.name, brand:c.brand||"", benefit:c.benefit||"", due:c.due||null,
+              src:c.src||"직접 추가", memo:c.memo||"", tone:c.tone||COUPON_TONES[i % COUPON_TONES.length], base:false, baseStatus:"available"};
+    });
+    return base.concat(mine).map(function(c){
+      c.status = cs.used[c.id] ? "used" : c.baseStatus;
+      return c;
+    });
+  }
+
+  function sortCoupons(a,b){
+    var ua = a.status === "used", ub = b.status === "used";
+    if(ua !== ub) return ua ? 1 : -1;
+    var da = dday(a.due), db = dday(b.due);
+    if(da !== null && db !== null && da !== db) return da - db;
+    if(da !== null && db === null) return -1;
+    if(da === null && db !== null) return 1;
+    return 0;
+  }
+
+  function couponStats(){
+    var st = {all:0, avail:0, soon:0, expired:0, used:0};
+    couponList().forEach(function(c){
+      st.all++;
+      if(c.status === "used"){ st.used++; return; }
+      st.avail++;
+      var n = dday(c.due);
+      if(n !== null && n <= 3){ if(n < 0) st.expired++; else st.soon++; }
+    });
+    return st;
+  }
+
+  function renderCoupons(){
+    if(!couponGrid) return;
+    var list = couponList().sort(sortCoupons);
+    couponGrid.innerHTML = "";
+    couponEmpty.hidden = list.length > 0;
+    var st = couponStats();
+    document.getElementById("couponCount").textContent = st.avail + "장";
+    document.getElementById("couponSummary").innerHTML =
+      '사용 가능 <b>' + st.avail + '</b> · 만료 임박 <b>' + st.soon + '</b>' +
+      (st.expired ? ' · 기한 지남 <b>' + st.expired + '</b>' : '') +
+      ' · 사용 완료 <b>' + st.used + '</b>';
+
+    list.forEach(function(c){
+      var n = dday(c.due);
+      var isSoon = c.status === "available" && n !== null && n <= 3;
+      var card = document.createElement("article");
+      card.className = "coup tone-" + (c.tone || "mint") +
+        (c.status === "used" ? " is-used" : "") + (isSoon ? " is-soon" : "");
+      card.setAttribute("data-id", c.id);
+
+      var dd;
+      if(n === null){ dd = '<span class="pill p-wait">기한 없음</span>'; }
+      else {
+        var cls = n < 0 ? "past" : (n <= 3 ? "soon" : "");
+        dd = '<span class="pill p-dday coup-dday ' + cls + '">' + (n === 0 ? "오늘까지" : (n < 0 ? "기한 지남" : "D-" + n)) + '</span>';
+      }
+
+      var meta = [];
+      if(c.due) meta.push("~" + c.due.replace(/-/g, "."));
+      if(c.src) meta.push(c.src);
+
+      var html = '<div class="coup-top"><span class="coup-brand">' + esc(c.brand || "사용처 미입력") + '</span>' + dd + '</div>';
+      html += '<h3 class="coup-name">' + esc(c.name) + '</h3>';
+      if(c.benefit) html += '<p class="coup-benefit">' + esc(c.benefit) + '</p>';
+      if(meta.length) html += '<p class="coup-meta">' + esc(meta.join(" · ")) + '</p>';
+      if(c.memo) html += '<p class="coup-memo">' + esc(c.memo) + '</p>';
+      html += '<div class="coup-actions">';
+      html += '<button class="coup-toggle" type="button" aria-pressed="' + (c.status === "used") + '">' +
+              (c.status === "used" ? "✓ 사용 완료 · 되돌리기" : "사용 완료로") + '</button>';
+      if(!c.base) html += '<button class="coup-del" type="button" aria-label="' + esc(c.name) + ' 삭제">🗑</button>';
+      html += '</div>';
+      card.innerHTML = html;
+
+      card.querySelector(".coup-toggle").addEventListener("click", function(){
+        var cs = couponStore();
+        var nowUsed = !cs.used[c.id];
+        if(nowUsed) cs.used[c.id] = true; else delete cs.used[c.id];
+        save();
+        renderCoupons(); updateCouponBadges();
+        toast(nowUsed ? "'" + c.name + "' 사용 완료로 바꿨어요" : "다시 '사용 가능'으로 돌렸어요");
+      });
+
+      var del = card.querySelector(".coup-del");
+      if(del) del.addEventListener("click", function(){
+        if(!window.confirm("'" + c.name + "' 쿠폰을 보관함에서 지울까요?")) return;
+        var cs = couponStore();
+        cs.custom = cs.custom.filter(function(x){ return x.id !== c.id; });
+        delete cs.used[c.id];
+        save();
+        renderCoupons(); updateCouponBadges();
+        toast("쿠폰을 지웠어요");
+      });
+
+      couponGrid.appendChild(card);
+    });
+  }
+
+  function updateCouponBadges(){
+    var st = couponStats();
+    var num = document.getElementById("couponStatNum");
+    if(num) num.textContent = st.soon;
+    var badge = document.getElementById("couponBadge");
+    if(badge){
+      badge.hidden = st.soon === 0;
+      badge.textContent = "임박 " + st.soon;
+    }
+    var pc = document.getElementById("couponPathCount");
+    if(pc) pc.textContent = st.avail + "장";
+    var dc = document.getElementById("d-coupon");
+    if(dc) dc.textContent = st.avail;
+  }
+
+  function showCoupons(){
+    couponMode = true;
+    document.getElementById("listSection").hidden = true;
+    couponSection.hidden = false;
+    renderCoupons();
+    setTab("");
+    document.getElementById("couponStatBtn").classList.add("is-active");
+    closeDrawer();
+    couponSection.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function hideCoupons(){
+    if(!couponMode) return;
+    couponMode = false;
+    couponSection.hidden = true;
+    document.getElementById("listSection").hidden = false;
+    document.getElementById("couponStatBtn").classList.remove("is-active");
+  }
+
+  function openCouponForm(){
+    lastFocus = document.activeElement;
+    couponForm.reset();
+    document.getElementById("couponFormErr").hidden = true;
+    couponSheet.hidden = false;
+    overlay.hidden = false;
+    requestAnimationFrame(function(){ overlay.classList.add("show"); couponSheet.classList.add("show"); });
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("sheet-open");
+    setTimeout(function(){ var i = couponForm.querySelector('input[name="name"]'); if(i) i.focus(); }, 90);
+  }
+  function closeCouponForm(){
+    couponSheet.classList.remove("show");
+    document.body.style.overflow = "";
+    document.body.classList.remove("sheet-open");
+    setTimeout(function(){
+      couponSheet.hidden = true;
+      if(sheet.hidden && !drawer.classList.contains("show")) overlay.hidden = true;
+    }, 260);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.getElementById("couponAddBtn").addEventListener("click", openCouponForm);
+  document.getElementById("couponFormClose").addEventListener("click", closeCouponForm);
+  document.getElementById("couponCancel").addEventListener("click", closeCouponForm);
+  document.getElementById("couponBack").addEventListener("click", function(){
+    hideCoupons();
+    setTab("home");
+    document.getElementById("listSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  couponForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = couponForm.elements;
+    var name = (f.name.value || "").trim();
+    var errEl = document.getElementById("couponFormErr");
+    if(!name){ errEl.hidden = false; f.name.focus(); return; }
+    errEl.hidden = true;
+    var cs = couponStore();
+    cs.custom.push({
+      id: "u" + Date.now(),
+      name: name.slice(0, 40),
+      brand: (f.brand.value || "").trim().slice(0, 30),
+      benefit: (f.benefit.value || "").trim().slice(0, 24),
+      due: f.due.value || null,
+      memo: (f.memo.value || "").trim().slice(0, 60),
+      src: "직접 추가",
+      tone: COUPON_TONES[cs.custom.length % COUPON_TONES.length]
+    });
+    save();
+    renderCoupons(); updateCouponBadges(); closeCouponForm();
+    toast("쿠폰을 보관함에 넣었어요");
+  });
+
+  document.getElementById("resetCoupons").addEventListener("click", function(){
+    store.coupons = store.coupons || {};
+    store.coupons.used = {};
+    save();
+    renderCoupons(); updateCouponBadges();
+    closeDrawer();
+    toast("쿠폰 사용 표시를 지웠어요");
   });
 
   /* counts into UI */
@@ -1283,6 +1727,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   buildChips();
   render();
   setTab(store.tab || "home");
+  updateCouponBadges();
 })();
 </script>
 </body>
