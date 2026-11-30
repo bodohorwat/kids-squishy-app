@@ -368,6 +368,25 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
 html[data-theme="dark"] .path-wide{background:linear-gradient(135deg,#3A3020 0%,#382A28 52%,#302A3F 100%);border-color:#4A3D28}
 .path-wide .path-mid{align-items:center}
 @media (min-width:700px){.path-wide{min-height:124px}}
+/* ── 👨‍👩‍👧‍👦 우리가족 체크리스트 바로가기 ─────────── */
+.path-family{
+  grid-column:1 / -1;min-height:126px;color:inherit;text-decoration:none;
+  background:linear-gradient(135deg,#EBF5E3 0%,#E5F0F8 55%,#F8F0E4 100%);
+  border-color:#DBE7D1;
+}
+html[data-theme="dark"] .path-family{background:linear-gradient(135deg,#28321F 0%,#22303A 55%,#332C24 100%);border-color:#3E4A32}
+.path-family .path-mid{align-items:center}
+.path-family:focus-visible{outline:2px solid #A9C98A;outline-offset:3px}
+@media (min-width:700px){.path-family{min-height:132px}}
+.family-badge{
+  display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+  font-size:10.6px;font-weight:800;color:#3F6B2E;background:rgba(255,255,255,.82);
+  border-radius:999px;padding:3px 8px;white-space:nowrap;
+}
+html[data-theme="dark"] .family-badge{background:rgba(0,0,0,.28);color:#B9D69B}
+.family-links{grid-column:1 / -1;display:grid;gap:8px;margin-top:2px}
+@media (min-width:600px){.family-links{grid-template-columns:1fr 1fr}}
+.family-links .link-item{background:var(--surface-2)}
 .coupon-badge{
   display:inline-flex;align-items:center;gap:4px;margin-left:auto;
   font-size:10.6px;font-weight:800;color:#B4583F;background:rgba(255,255,255,.82);
@@ -529,6 +548,18 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
   </section>
 
   <section class="paths" aria-label="분야별 바로가기">
+    <a class="path path-family" id="familyCard" data-family="family-checklist" href="../family-checklist/index.html" target="_blank" rel="noopener" aria-label="우리가족 체크리스트 새 창에서 열기">
+      <span class="path-top"><span class="path-emoji">👨‍👩‍👧‍👦</span>우리가족 체크리스트<span class="family-badge">가족 보드</span></span>
+      <span class="path-mid">
+        <span class="path-desc">아침·하교 후·저녁 시간대별 체크리스트와 진행률, 달력, 학원 준비물을 한 화면에서 봐요. 아이 이름은 첫째·둘째로 표시한 공개용 사본이에요.</span>
+        <span class="path-emoji-art">✅</span>
+      </span>
+      <span class="path-foot"><span class="path-btn">체크리스트 열기 →</span><span class="path-count">새 창으로 열림</span></span>
+    </a>
+    <div class="family-links">
+      <a class="link-item" data-family="family-daily" href="../family-daily/index.html" target="_blank" rel="noopener">🏠 우리집 일상 보드 · 습관 체크·별 교환소</a>
+      <a class="link-item" data-family="kids-morning" href="../kids-morning/index.html" target="_blank" rel="noopener">🎒 아이 아침 루틴 보드 · 태블릿용</a>
+    </div>
     <button class="path path-mint" data-jump="cat:routine">
       <span class="path-top"><span class="path-emoji">⏰</span>자동 루틴·알림</span>
       <span class="path-mid"><span class="path-desc">아침 브리핑부터 5분 셋톡 확인까지, 알아서 도는 일들이에요.</span><span class="path-emoji-art">🗓️</span></span>
@@ -629,6 +660,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     <button class="dnav" data-jump="done">✅ 완료·정착 <em id="d-done">11</em></button>
   </nav>
   <div class="drawer-foot">
+    <a class="link-item" data-family="family-checklist" href="../family-checklist/index.html" target="_blank" rel="noopener">👨‍👩‍👧‍👦 우리가족 체크리스트</a>
     <a class="link-item" href="https://github.com/bodohorwat/kids-squishy-app" target="_blank" rel="noopener">말랑이 앱 저장소</a>
     <a class="link-item" href="https://blog.naver.com/cheolist" target="_blank" rel="noopener">블로그 하루하루</a>
     <button class="mini-btn" id="resetChecks">체크 기록 지우기</button>
@@ -1728,6 +1760,26 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
   render();
   setTab(store.tab || "home");
   updateCouponBadges();
+})();
+</script>
+<script>
+/* 👨‍👩‍👧‍👦 가족 보드 바로가기 — GitHub Pages·htmlpreview·로컬 파일 어디서 열어도 끊기지 않게 주소를 맞춘다 */
+(function(){
+  var REPO_RAW = "https://raw.githubusercontent.com/bodohorwat/kids-squishy-app/main/";
+  function famUrl(slug){
+    var host = location.hostname;
+    if(host.indexOf("htmlpreview.github.io") !== -1){
+      return "https://htmlpreview.github.io/?" + REPO_RAW + slug + "/index.html";
+    }
+    if(host.indexOf("raw.githack.com") !== -1 || host.indexOf("cdn.jsdelivr.net") !== -1){
+      return REPO_RAW + slug + "/index.html";
+    }
+    if(location.protocol === "file:") return slug + "/index.html";
+    return "../" + slug + "/index.html";
+  }
+  document.querySelectorAll("[data-family]").forEach(function(el){
+    el.setAttribute("href", famUrl(el.getAttribute("data-family")));
+  });
 })();
 </script>
 </body>
