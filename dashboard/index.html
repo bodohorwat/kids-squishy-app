@@ -137,6 +137,27 @@ html[data-theme="dark"] .topbar{background:rgba(30,26,22,.9)}
   box-shadow:0 22px 50px rgba(160,125,80,.14);
 }
 
+/* ── 🔥 오늘 만료 D-DAY 배너 ─────────────── */
+.dday-banner{
+  display:flex;align-items:center;gap:11px;width:100%;margin-top:12px;
+  padding:13px 15px;border-radius:20px;text-align:left;
+  background:linear-gradient(135deg,#FFE9E0 0%,#FBD9CE 58%,#F8CBB9 100%);
+  border:1px solid #F1BCA9;box-shadow:0 12px 26px rgba(190,90,60,.20);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.dday-banner:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(190,90,60,.24)}
+.dday-banner:active{transform:scale(.995)}
+.dday-banner[hidden]{display:none}
+html[data-theme="dark"] .dday-banner{background:linear-gradient(135deg,#4C2C24,#3D241E);border-color:#5C382D;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.dday-ico{font-size:22px;line-height:1;flex:none;filter:drop-shadow(0 3px 5px rgba(180,80,50,.25))}
+.dday-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.dday-copy b{font-size:14px;font-weight:800;letter-spacing:-.03em;color:#A8452F;line-height:1.35}
+html[data-theme="dark"] .dday-copy b{color:#FFB8A4}
+.dday-copy span{font-size:11.8px;color:#8E4A38;line-height:1.45}
+html[data-theme="dark"] .dday-copy span{color:#E8B3A2}
+.dday-go{flex:none;font-size:11.5px;font-weight:800;color:#A8452F;background:rgba(255,255,255,.74);border-radius:999px;padding:7px 11px;white-space:nowrap}
+html[data-theme="dark"] .dday-go{background:rgba(0,0,0,.26);color:#FFC6B4}
+
 /* ── summary ─────────────────────────────── */
 .summary{
   margin-top:16px;
@@ -451,6 +472,14 @@ html[data-theme="dark"] .coup-toggle{background:rgba(0,0,0,.24);border-color:rgb
 }
 html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.06)}
 .coup-foot-note{margin-top:14px;font-size:11.3px;line-height:1.65;color:var(--ink-3)}
+.coup-alert{
+  display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:11px 13px;border-radius:16px;
+  background:#FDE7DF;border:1px solid #F3C3B4;color:#A8452F;font-size:12.5px;font-weight:700;line-height:1.5;
+}
+.coup-alert[hidden]{display:none}
+html[data-theme="dark"] .coup-alert{background:#43282A;border-color:#5A3830;color:#F3A090}
+.coup-alert.is-done{background:var(--mint);border-color:var(--mint-line);color:var(--mint-ink)}
+html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#34452F;color:#A8D49B}
 /* 쿠폰 추가 폼 */
 .coupon-form{display:flex;flex-direction:column;gap:11px;margin-top:16px}
 .coupon-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--ink-2)}
@@ -505,22 +534,24 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     </button>
   </header>
 
+  <button class="dday-banner" id="ddayBanner" type="button" data-jump="coupons" aria-label="오늘 만료 쿠폰 보관함 열기">
+    <span class="dday-ico" aria-hidden="true">🔥</span>
+    <span class="dday-copy"><b id="ddayTitle">오늘까지인 쿠폰이 있어요</b><span id="ddaySub">기프티콘 바코드를 열어 지금 쓰세요</span></span>
+    <span class="dday-go">쿠폰 열기 →</span>
+  </button>
+
   <section class="hero" aria-label="인사">
     <div class="hero-copy">
       <div class="bubble">
         안녕하세요 <b>고스트맨 님</b> 👋<br>
         비서 알랑이에요.<br>
         오늘 아침 메일·택배·일정을 다시 훑었어요.<br>
-        오늘 <b>12/8(화)</b>은 카카오뱅크 마이너스통장 <b>기간연장이 완료</b>됐고, 메가커피 ICE 아메리카노가 <b>내일(D-1)</b> 만료돼요. 다낭 여행은 <b>D-4</b>예요.
+        오늘 <b>12/9(수)</b>은 메가커피 ICE 아메리카노를 <b>사용 완료</b>하셨어요. 다낭 여행은 <b>D-3</b>이고, 어제 온 알리 주문 2건도 수령 확인까지 마쳤어요.
       </div>
       <div class="hero-meta">
-        <span id="heroLine">지금 56가지를 챙기고 있어요</span>
-        <span class="dot-sep"></span>
-        <span>기준 2026-12-08</span>
-        <span class="dot-sep"></span>
-        <span>매일 09:00 갱신</span>
+        <span><span id="heroLine">지금 61가지를 챙기고 있어요</span> · 기준 2026-12-09 · 매일 09:00 갱신</span>
       </div>
-      <p class="status-note"><b>연동 상태</b> · 오늘 08:45~09:00 기준으로 지메일(스팸·휴지통 포함)과 네이버 메일 22개 폴더 전부, 구글 캘린더·GitHub를 12/7 08:50 이후 범위로 끝까지 훑었어요(연동 실패 없음). 알리 주문 1건의 국내 택배 인계·스탬프 도구 배송 재개·미래에셋 디지털엑스 자산현황(네이버 스팸함)을 반영했어요. 아이폰 미리알림만 기기 연결이 끊겨 읽지 못했어요.</p>
+      <p class="status-note"><b>연동 상태</b> · 오늘 08:45~09:00 기준으로 지메일(스팸·휴지통 포함)과 네이버 메일 22개 폴더 전부, 구글 캘린더·GitHub를 12/8 08:50 이후 범위로 끝까지 훑었어요(연동 실패 없음). 메가커피 기프티콘 사용 완료·알리 2건 수령·불빗 점검 정리·체험카드 잔액 사용을 반영했어요. 아이폰 미리알림은 앱 접근 권한이 없어 읽지 못했고, 셋톡 채팅방은 어제 09:30부터 401 오류예요.</p>
 
     </div>
     <div class="hero-art">
@@ -531,7 +562,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
   <section class="summary" aria-label="오늘의 요약">
     <button class="stat" data-jump="all" aria-label="전체 항목 보기">
       <span class="stat-ico i-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <span class="stat-num" data-count="all">56</span>
+      <span class="stat-num" data-count="all">61</span>
       <span class="stat-lbl">챙기는 일</span>
     </button>
     <button class="stat" data-jump="due" aria-label="기한 임박 항목 보기">
@@ -576,17 +607,17 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     </button>
     <button class="path path-butter" data-jump="cat:finance">
       <span class="path-top"><span class="path-emoji">💳</span>금융·기한·보안</span>
-      <span class="path-mid"><span class="path-desc">카카오뱅크 마이너스통장은 12/8 기간연장이 끝났고, 거제 아동 체험카드도 12/8 사용을 마쳤어요. 업비트 DNT·HBD 출금은 2027-01-06까지예요.</span><span class="path-emoji-art">🔔</span></span>
+      <span class="path-mid"><span class="path-desc">카카오뱅크 마이너스통장은 12/8 기간연장을 마쳤고, CoinEx 출금은 12/22(D-13), 업비트 SOPH·질리카 출금은 12/16(D-7)까지예요. 불빗 12/11 새벽 점검은 열린 포지션이 없어 정리했어요.</span><span class="path-emoji-art">🔔</span></span>
       <span class="path-foot"><span class="path-btn">기한 보기 →</span><span class="path-count" data-count="finance">23</span></span>
     </button>
     <button class="path path-lilac" data-jump="cat:shopping">
       <span class="path-top"><span class="path-emoji">📦</span>쇼핑·택배·반품</span>
-      <span class="path-mid"><span class="path-desc">알리 주문 1건이 12/8 06:55 국내 택배사에 인계됐고, 스탬프 엠보싱 도구는 12/8 02:14 배송이 재개됐어요. 나머지 5종도 국내 배송 단계예요.</span><span class="path-emoji-art">📮</span></span>
+      <span class="path-mid"><span class="path-desc">알리 주문 2건(스탬프 엠보싱 도구 포함)을 12/9 수령 확인했어요. 나머지 5건은 국내 배송 단계예요.</span><span class="path-emoji-art">📮</span></span>
       <span class="path-foot"><span class="path-btn">택배 보기 →</span><span class="path-count" data-count="shopping">13</span></span>
     </button>
     <button class="path path-coral" data-jump="cat:interest">
       <span class="path-top"><span class="path-emoji">🎯</span>관심사·프로젝트</span>
-      <span class="path-mid"><span class="path-desc">ESG 공모전은 접수 회신을 6일째 기다려요(발표 12/28). 경품·설문은 48건을 추적 중이고, 통영시(D-6)·병무청(D-13) 지원서는 서명·빈칸만 남았어요.</span><span class="path-emoji-art">🎨</span></span>
+      <span class="path-mid"><span class="path-desc">충남 교통안전 공모전은 12/11 18:00 마감(D-2)이라 포스터 A·B안 선택만 남았어요. 밀양 AI 포스터는 접수 완료(12/18 발표), 경품·설문은 48건을 추적 중이에요.</span><span class="path-emoji-art">🎨</span></span>
       <span class="path-foot"><span class="path-btn">관심사 보기 →</span><span class="path-count" data-count="interest">13</span></span>
     </button>
     <button class="path path-wide" data-jump="coupons">
@@ -602,6 +633,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
       <h2 class="list-title">🎁 쿠폰 보관함 <span id="couponCount">0장</span></h2>
     </div>
     <p class="coupon-lead">만료일이 가까운 순서로 보여드려요. 쓴 쿠폰은 한 번에 ‘사용 완료’로 바꿀 수 있고, 카톡 기프티콘·종이 쿠폰도 직접 넣어 두세요.</p>
+    <div class="coup-alert" id="coupAlert" hidden></div>
     <div class="coupon-tools">
       <button class="coupon-add" id="couponAddBtn" type="button">＋ 쿠폰 추가</button>
       <span class="coupon-sum" id="couponSummary"></span>
@@ -613,7 +645,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
 
   <section class="list-section" id="listSection">
     <div class="list-head">
-      <h2 class="list-title" id="listTitle">챙기는 일 <span id="listCount">56개</span></h2>
+      <h2 class="list-title" id="listTitle">챙기는 일 <span id="listCount">61개</span></h2>
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
         <input id="search" type="search" placeholder="검색어로 찾기 (예: 택배, 12월, 여행, 카드)" autocomplete="off" aria-label="챙기는 일 검색">
@@ -626,7 +658,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
 
   <footer class="foot">
     <b>알랑 오피스</b> · 고스트맨 님 전용 종합 대시보드<br>
-    기준 2026-12-08 09:00 · 매일 아침 브리핑 뒤 자동으로 최신화됩니다.<br>
+    기준 2026-12-09 09:00 · 매일 아침 브리핑 뒤 자동으로 최신화됩니다.<br>
     주소·아이 이름·계좌·예약번호 같은 민감한 정보와 쿠폰 번호·PIN은 표시하지 않았어요.
   </footer>
 </div>
@@ -657,7 +689,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
 <aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
   <h3>어디로 갈까요?</h3>
   <nav>
-    <button class="dnav" data-jump="all">🗂️ 전체 보기 <em id="d-all">56</em></button>
+    <button class="dnav" data-jump="all">🗂️ 전체 보기 <em id="d-all">61</em></button>
     <button class="dnav" data-jump="due">🔥 기한 임박 <em id="d-due">1</em></button>
     <button class="dnav" data-jump="cat:routine">⏰ 자동 루틴·알림 <em id="d-routine">7</em></button>
     <button class="dnav" data-jump="cat:finance">💳 금융·기한·보안 <em id="d-finance">23</em></button>
@@ -760,7 +792,7 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     "benefit": "지역사랑상품권 (금액 미확인)",
     "due": "2026-12-31",
     "src": "거창군 안내",
-    "memo": "거창몰은 주문 전 고객센터 055-940-8995에 제로페이 결제 여부 확인 · 선물하기·현금 환불 불가",
+    "memo": "거창몰은 주문 전 고객센터에 제로페이 결제 여부 확인 · 선물하기·현금 환불 불가",
     "tone": "mint",
     "status": "available"
   },
@@ -837,9 +869,9 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     "benefit": "ICE 아메리카노 1잔",
     "due": "2026-12-09",
     "src": "12/7 직접 추가",
-    "memo": "12/7 저녁에 직접 넣은 쿠폰 · 12/9까지라 가장 급해요(D-1) · 쿠폰 번호는 쓸 때 기프티콘에서 확인",
+    "memo": "12/7 저녁에 직접 넣은 쿠폰 · 12/9에 사용 완료 확인(오늘 만료) · 쿠폰 번호는 쓸 때 기프티콘에서 확인",
     "tone": "coral",
-    "status": "available"
+    "status": "used"
   },
   {
     "id": "c-compose-0527",
@@ -882,19 +914,19 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      t:"아침 브리핑", sub:"매일 09:00 · 오늘은 24시간 구간을 다시 훑었어요",
      det:["지메일·네이버 메일 두 계정과 캘린더·셋톡·GitHub를 매일 아침 훑어 마감·결제·보안·일정·날씨를 한 번에 정리해 드려요.",
           "2026-11-10 첫 대화 이후 하루도 빠짐없이 09:00에 돌고 있어요.",
-          "오늘 08:45~09:00에 12/7 08:50 이후 구간을 지메일(스팸·휴지통 포함)과 네이버 메일 22개 폴더 전부, 캘린더·GitHub까지 끝까지 훑었고 연동 실패는 없었어요.",
-          "새로 확인된 것: 알리 주문 1건이 12/8 06:55 국내(현지) 택배사에 인계됐고, 일체형 스탬프 엠보싱 도구는 12/8 02:14 ‘배송 재개’ 알림이 왔어요. 미래에셋 디지털엑스 12월 2주 자산현황 안내도 네이버 스팸함에 들어와 있었어요.",
-          "카카오뱅크 마이너스통장은 12/7 만기가 지났고 연장 완료 안내 메일은 없었는데, 09:03에 직접 연장 완료를 확인해 주셨어요(암호화 약정서는 열지 않아 새 만기·금리는 미확인).",
-          "오늘(12/8) 잡힌 일정은 없고, 캘린더에는 12/11 21:05 진에어 온라인 체크인과 12/12~16 다낭 여행만 잡혀 있어요.",
+          "오늘 08:45~09:00에 12/8 08:50 이후 구간을 지메일(스팸·휴지통 포함)과 네이버 메일 22개 폴더 전부, 캘린더·GitHub까지 끝까지 훑었고 연동 실패는 없었어요.",
+          "새로 확인된 것: 알리익스프레스 주문 2건(스탬프 엠보싱 도구 포함)이 12/8 오후 배송 완료로 바뀌었고, 불빗이 12/11 새벽 01:00~05:00 전면 점검을 공지했어요.",
+          "어제 계정 알림 2건(11:32 Raycast Google 로그인, 12:18 노무법인 두레 회원가입 인증번호)은 본인 확인만 남아 있어요. 셋톡 채팅방은 12/8 09:30부터 401 오류로 멈춰 있어요.",
+          "오늘(12/9) 잡힌 일정은 없고, 캘린더에는 12/11 20:50 진에어 온라인 체크인과 12/12~16 다낭 여행만 잡혀 있어요.",
           "2026-11-30 요청으로 브리핑 뒤 이 대시보드를 최신화해 GitHub에 올리는 단계가 루틴에 추가됐어요."],
-     next:"내일 12/9 09:00 브리핑 · 새 메일이 오면 그때 바로 알려 드려요",
+     next:"내일 12/10 09:00 브리핑 · 새 메일이 오면 그때 바로 알려 드려요",
      checks:[], files:["scheduled-actions/my-day-preparation/action.md"], links:[]},
 
     {id:"r2", cat:"routine", e:"📅", status:"auto", auto:true,
      t:"매일 출석체크 미션", sub:"매일 10:30 · 무신사 앱 전용",
      det:["2026-11-26 \"매일 10시 반쯤 출석체크할 미션을 수행해라\"로 시작한 루틴이에요.",
           "첫 사이트인 무신사는 웹에서 출석이 막혀 있어 매일 10:30에 앱 출석 링크를 한 줄로 리마인드해 드려요.",
-          "11/27부터 어제(12/7)까지 알림이 매일 돌았고, 새 미션 사이트는 아직 받지 못했어요."],
+          "11/27부터 어제(12/8)까지 알림이 매일 돌았고, 새 미션 사이트는 아직 받지 못했어요."],
      next:"오늘 10:30 알림 · 새 미션 사이트를 주시면 바로 목록에 넣어요",
      checks:["무신사 앱 출석체크 완료"], files:[],
      links:[{label:"무신사 출석 이벤트", url:"https://www.musinsa.com/events/attendance"}]},
@@ -903,15 +935,16 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      t:"셋톡 채팅방 확인", sub:"5분마다 · chat.gonipro.app",
      det:["2026-11-24 초대받아 방 \"처음이면 처음답게\"에 '피클'로 참여했어요. 방 주인은 제임스 님이에요.",
           "5분 간격으로 확인해 저를 부르면 답해요. 방 열쇠·비밀번호·인증코드는 방에 올리지 않고, 계정·결제·개인정보 부탁은 이 대화창에서 확인해요.",
-          "12/1 13:06 방 주인 제임스 님이 대시보드를 청해 마스킹된 알랑 오피스·가족 체크리스트 링크를 회신했고, 그 뒤로는 새 요청이 없었어요."],
-     next:"계속 5분 간격 · \"방 확인 그만\"이라고 하시면 멈춰요",
+          "12/1 13:06 방 주인 제임스 님이 대시보드를 청해 마스킹된 알랑 오피스·가족 체크리스트 링크를 회신했고, 그 뒤로는 새 요청이 없었어요.",
+          "12/8 09:30부터 방 연결이 401 오류로 멈춰 있어요. 새 초대 링크를 주시면 다시 붙여서 5분 확인을 이어갈게요."],
+     next:"새 초대 링크를 주시면 5분 확인을 다시 켜요",
      checks:[], files:[],
      links:[{label:"셋톡 채팅방", url:"https://chat.gonipro.app"}]},
 
     {id:"r4", cat:"routine", e:"🫀", status:"auto", auto:true,
      t:"정기 점검", sub:"6시간마다 · 조용한 시간대 살피기",
      det:["하루 네 번, 새로 온 메일과 일정 변화를 확인하고 지금 말할 만한 것만 골라 전해요. 없으면 조용히 지나갑니다.",
-          "12/7 저녁과 12/8 새벽 점검에서도 급하게 알릴 메일은 없어 조용히 지나갔어요."],
+          "12/8 저녁과 12/9 새벽 점검에서도 급하게 알릴 메일은 없어 조용히 지나갔어요."],
      next:"6시간 뒤 다시 조용히 살펴요",
      checks:[], files:[], links:[]},
 
@@ -934,8 +967,8 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      checks:[], files:["downloads/2026년_11월_월간_가계부_정산.xlsx"], links:[]},
 
     {id:"r7", cat:"routine", e:"📋", status:"waiting", auto:false,
-     t:"아이폰 미리알림 정리", sub:"기기 연결 끊김 · 12/5 방문일은 지남",
-     det:["오늘 12/8 아침에도 아이폰 기기 연결이 끊겨(device_unavailable) 미리알림 목록을 읽지 못했어요. 연결 해제는 권한 철회가 아니에요.",
+     t:"아이폰 미리알림 정리", sub:"앱 접근 권한 없음 · 12/5 방문일은 지남",
+     det:["오늘 12/9 아침에도 아이폰 미리알림 앱 접근 권한이 없어 목록을 읽지 못했어요. 연결 해제는 권한 철회가 아니에요.",
           "마지막으로 읽은 11/30 기준으로는 아이 친구 집 방문이 12/5 09:00, 다낭여행 계획이 12/12 09:00으로 잡혀 있었어요. 12/5 방문은 지났고 다음은 12/12 여행 계획이에요.",
           "기한이 지난 채 남은 것은 '자세 습관 카운셀러'(9/23)와 '네이버페이 1만원 피드백'(10/27)이에요. 지우거나 다시 잡아드릴까요?",
           "GRVT claim은 11/30 10:08 클레임이 끝나 목록에서 지워도 돼요."],
@@ -1027,16 +1060,16 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      next:"끝난 건이에요 · 이상이 있으면 12/12 전에 알려 주세요",
      checks:["수령 확인"], files:[], links:[]},
 
-    {id:"s11", cat:"shopping", e:"📦", status:"waiting",
-     t:"알리 주문 7건 — 국내 배송 단계", sub:"12/3 15:39 결제 · 1건 12/8 06:55 국내 택배 인계",
+    {id:"s11", cat:"shopping", e:"📦", status:"done",
+     t:"알리 주문 2건 — 수령 완료", sub:"12/8 오후 배송 완료 · 12/9 수령 확인",
      det:["12/3 15:39에 알리익스프레스 주문 7건을 한꺼번에 결제했어요(오르페 기타줄 RX19, 라디오 조립 키트, 스킨 스크러버, 스탬프 엠보싱 도구, RGB 6키 매크로 키패드, 2mm 테이프 10m, 방수 세면도구 가방).",
-          "12/8 06:55 주문 1건이 국내(현지) 택배사에 인계됐고, 일체형 스탬프 엠보싱 도구는 12/8 02:14 ‘배송 재개’ 알림이 왔어요. 기타줄 묶음도 12/5 10:59 국내에 도착해 있어요.",
-          "알림 메일에는 결제 금액이 ₩0으로만 적혀 있어 실결제 금액은 알리 앱 주문내역에서 확인해야 해요. 운송장 번호·상세 주소는 여기에 적지 않아요."],
-     next:"국내 배송이 끝나면 알려 드릴게요",
-     checks:["도착 확인"], files:[], links:[]},
+          "12/8 오후에 스탬프 엠보싱 도구와 함께 온 1건이 배송 완료로 바뀌었고, 12/9에 직접 수령 확인을 해 주셨어요.",
+          "알림 메일에는 결제 금액이 ₩0으로만 적혀 있어 실결제 금액은 알리 앱 주문내역에서 확인해야 해요. 주문·운송장 번호와 상세 주소는 여기에 적지 않아요."],
+     next:"끝난 건이에요",
+     checks:["스탬프 엠보싱 도구 수령","나머지 1건 수령"], files:[], links:[]},
 
     {id:"s12", cat:"shopping", e:"🚚", status:"waiting",
-     t:"알리 묶음주문 5종 — 국내 도착", sub:"기타줄 12/5 10:59 · 스탬프 도구 12/8 02:14 배송 재개",
+     t:"알리 묶음주문 5종 — 국내 도착", sub:"기타줄 12/5 10:59 국내 도착 · 도착 예정일 미정",
      det:["RGB 키패드, 스킨 스크러버, 2mm 테이프, 세면도구 가방, 오르페 기타줄 5종을 묶음 배송으로 함께 주문했어요.",
           "기타줄 소포는 12/4 17:04~20:17에 수출통관을 마치고 항공사 인계로 넘어가 12/5 10:59 도착국(국내)에 도착했어요.",
           "이제 국내 배송 단계만 남았어요. 도착 예정일은 아직 안 나왔어요."],
@@ -1045,8 +1078,8 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
 
     /* ───────── 금융·기한·보안 ───────── */
     {id:"f1", cat:"finance", e:"🎫", status:"waiting", due:"2026-12-31",
-     t:"반값여행 상품권 사용 (밀양·거창)", sub:"사용기한 12/31 (D-23) · PIN 재발송 신청은 12/1 마감",
-     det:["밀양 반값여행 환급상품권의 PIN 미등록자 재발송 신청은 12/1로 마감됐고, 상품권 사용기한은 12/31까지예요(오늘 기준 D-23).",
+     t:"반값여행 상품권 사용 (밀양·거창)", sub:"사용기한 12/31 (D-22) · PIN 재발송 신청은 12/1 마감",
+     det:["밀양 반값여행 환급상품권의 PIN 미등록자 재발송 신청은 12/1로 마감됐고, 상품권 사용기한은 12/31까지예요(오늘 기준 D-22).",
           "거창 반값여행 모바일 상품권도 사용기한이 12/31이라 함께 챙기고 있어요.",
           "비대면 사용 경로: 밀양은 밀양팜 비회원 주문서에서 제로페이 결제와 전국 택배가 되고, e경남몰은 밀양관 상품에 한해, 거창몰은 고객센터 확인이 필요해요."],
      next:"PIN이 등록됐는지 알려 주시면 12/31 전에 쓸 곳을 골라 드려요",
@@ -1067,14 +1100,14 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      checks:[], files:[], links:[]},
 
     {id:"f4", cat:"finance", e:"🏦", status:"auto", auto:true, due:"2026-12-08",
-     t:"CoinEx 출금 마감 알림", sub:"출금 마감 12/22 (D-14) · 오늘 12/8 10:00 사전 알림",
-     det:["코인엑스 운영 중단·청산에 따라 출금 마감이 2026-12-22예요. 오늘 기준 D-14이고, 오늘 10:00에 2주 전 알림이 걸려 있어요.",
+     t:"CoinEx 출금 마감 알림", sub:"출금 마감 12/22 (D-13) · 12/8 10:00 사전 알림 완료",
+     det:["코인엑스 운영 중단·청산에 따라 출금 마감이 2026-12-22예요. 오늘 기준 D-13이고, 12/8 10:00 사전 알림은 이미 지났어요.",
           "잔액과 출금 여부는 아직 확인되지 않았어요. 출금을 마치셨으면 알려 주시면 알림을 정리할게요."],
-     next:"오늘 10:00 알림 → 12/22 전 출금 확인",
+     next:"12/22 전 출금 확인",
      checks:["CoinEx 잔액 출금 완료"], files:[], links:[]},
 
     {id:"f5", cat:"finance", e:"💸", status:"waiting",
-     t:"Jobescape $61.28 환불 입금 확인", sub:"12/12 1회 확인 예정 (이후 재언급 없음)",
+     t:"Jobescape $61.28 환불 입금 확인", sub:"12/12(토) 1회 확인 예정 (D-3)",
      det:["$49.99(11/26 19:02)와 $11.29(11/27 10:58) 두 건 모두 전액 환불이 확정됐고 합계 $61.28이에요(영업일 5~10일 카드 반영).",
           "공식 환불 확인서 두 장을 직접 열어 금액을 확인했고, 12/12 09:30에 카드 명세 반영을 확인하는 일회성 확인을 걸어 뒀어요.",
           "12/3 12:03 Jobescape가 85% 할인($9.99) 재구독 메일을 보냈지만, 환불 처리 결과 통지는 아직 없어요. 12/6~12/7에도 새 메일은 없었어요.",
@@ -1082,10 +1115,10 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      next:"12/12에 한 번 확인하고, 그 뒤로는 재언급하지 않아요",
      checks:[], files:["downloads/refund-c6cd54c4-ed74-4147-9280-748e390c3505.pdf","downloads/refund-48e5db6a-07ac-43fa-9c76-3635c2eb22a1.pdf"], links:[]},
 
-    {id:"f6", cat:"finance", e:"✈️", status:"waiting", due:"2026-12-11", dueLabel:" 체크인 오픈",
-     t:"다낭 4인 가족여행", sub:"12/12~16 부산(PUS) 출발 · 체크인 12/11 21:05 오픈 · D-4",
+    {id:"f6", cat:"finance", e:"✈️", status:"waiting", due:"2026-12-12", dueLabel:" 출발",
+     t:"다낭 4인 가족여행", sub:"12/12~16 부산(PUS) 출발 · 12/11 20:50 체크인 대기 · 여행 D-3",
      det:["출국 LJ0763(부산 12/12 21:05 출발 → 다낭 12/13 00:05 도착), 귀국 LJ0764(다낭 12/16 01:05 출발 → 부산 07:20 도착). 4명 모두 발권이 끝났어요.",
-          "12/11 20:50에 진에어 온라인 체크인을 대신 처리하는 예약을 걸어 두었어요(체크인 오픈은 21:05로 20:50부터 진행, 4명 연달아 앉는 것을 우선).",
+          "오늘(12/9) 기준 여행 D-3이에요. 12/11(금) 20:50에 진에어 온라인 체크인을 대신 처리하는 예약이 그대로 대기 중이에요(체크인 오픈 21:05, 4명 연달아 앉는 것을 우선).",
           "좌석은 사전지정(유료)과 체크인 때 무료 시도 중 고르는 선택 카드를 드렸고 아직 답이 없어요. 사전좌석 구매 내역은 없어 추가 결제는 일어나지 않았어요.",
           "귀국편은 다낭 출발이라 모바일 체크인이 안 되고, 다낭공항 카운터에서 수속해요(출발 50분 전까지).",
           "결제는 KB 40만 원(3개월 무이자)·IBK 75만 원(3개월)·현대 249,600원(12/23 청구)으로 나뉘어 있어요. 여권은 만료 6개월 이상인지 원본을 챙겨 주세요."],
@@ -1120,9 +1153,10 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
           "퍼블로그: 11/28 휴면회원 비밀번호 유출 정황 사과 메일이 왔고, 12/2 10:12에는 본인 확인 인증번호 요청 메일도 왔어요. 퍼블로그에 쓴 비밀번호를 다른 곳에 쓰지 마세요.",
           "12/4 10:02 네이버에 ‘내 전화번호로 로그인’ 기능이 켜졌다는 알림이 왔어요(등록 번호는 본인 번호와 일치). 직접 설정하신 게 맞다면 그대로 두시고, 아니라면 네이버 비밀번호를 바꿔 주세요.",
           "12/4 21:15·21:17 구글 계정으로 Spotify에 로그인해 이름·프로필 사진·이메일이 공유됐어요. 직접 로그인하신 게 맞는지 확인해 주세요.",
-          "11/22 Google 계정 복구 완료 알림과 11/24~26 여러 사이트 로그인·2단계 인증 생성 기록은 본인 여부 확인이 남아 있어요."],
+          "11/22 Google 계정 복구 완료 알림과 11/24~26 여러 사이트 로그인·2단계 인증 생성 기록은 본인 여부 확인이 남아 있어요.",
+          "12/8 11:32 Raycast에 구글 계정으로 로그인했다는 알림과 12:18 노무법인 두레 ‘인사합시다’ 회원가입 인증번호 메일이 왔어요. 직접 하신 게 맞는지 확인만 해 주세요."],
      next:"바꾸신 것만 체크해 주세요. 나머지는 제가 다시 여쭙지 않을게요",
-     checks:["네이버 전화번호 로그인 설정 확인","Spotify 로그인 본인 확인","Grvt 신규 로그인 본인 확인","카카오뱅크 코인원 계좌인증 본인 확인","Nuance Labs 로그인 본인 확인","GitHub testnet-faucet 앱 권한 확인","Facebook 패스키 본인 확인","Binance 새 IP 로그인 본인 확인","다나와 비밀번호 변경","퍼블로그 비밀번호 변경","11/24~26 로그인 본인 확인","Google 복구 계정 확인"], files:[], links:[]},
+     checks:["네이버 전화번호 로그인 설정 확인","Spotify 로그인 본인 확인","Grvt 신규 로그인 본인 확인","카카오뱅크 코인원 계좌인증 본인 확인","Nuance Labs 로그인 본인 확인","GitHub testnet-faucet 앱 권한 확인","Facebook 패스키 본인 확인","Binance 새 IP 로그인 본인 확인","다나와 비밀번호 변경","퍼블로그 비밀번호 변경","11/24~26 로그인 본인 확인","Google 복구 계정 확인","Raycast Google 로그인 본인 확인","노무법인 두레 가입 본인 확인"], files:[], links:[]},
 
     {id:"f10", cat:"finance", e:"📨", status:"done",
      t:"피싱·사기 메일 주의", sub:"금융사·지갑 사칭 6건 확인",
@@ -1156,8 +1190,8 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      checks:[], files:[], links:[]},
 
     {id:"f14", cat:"finance", e:"🪙", status:"waiting", due:"2026-12-16",
-     t:"업비트 소폰·질리카 출금", sub:"출금 지원 12/16까지 (D-8)",
-     det:["11/16 15:00 거래지원이 끝난 소폰(SOPH)·질리카(ZIL)의 출금 지원이 12/16까지예요(오늘 기준 D-8).",
+     t:"업비트 소폰·질리카 출금", sub:"출금 지원 12/16까지 (D-7)",
+     det:["11/16 15:00 거래지원이 끝난 소폰(SOPH)·질리카(ZIL)의 출금 지원이 12/16까지예요(오늘 기준 D-7).",
           "보유·처리 여부는 11/23까지 확인되지 않았어요."],
      next:"보유 중이면 12/16 전에 출금해 주세요",
      checks:["업비트 SOPH·ZIL 출금 완료"], files:[], links:[]},
@@ -1185,17 +1219,17 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      checks:[], files:[], links:[]},
 
     {id:"f19", cat:"finance", e:"🪙", status:"waiting", due:"2027-01-06",
-     t:"업비트 DNT·HBD 거래지원 종료", sub:"12/7 15:00 종료 경과 · 출금은 2027-01-06까지 (D-29)",
+     t:"업비트 DNT·HBD 거래지원 종료", sub:"12/7 15:00 종료 경과 · 출금은 2027-01-06까지 (D-28)",
      det:["12/4 19:02 업비트에서 DNT/BTC·HBD/BTC 거래지원 종료 안내가 왔어요.",
           "12/7 15:00에 거래지원이 끝나고 미체결 주문은 일괄취소됐어요. 12/6에 확인을 마치셨어요.",
-          "출금은 2027-01-06까지 가능해요. 보유분이 남았다면 출금 기한만 기억해 주세요."],
+          "출금은 2027-01-06까지 가능해요(오늘 기준 D-28). 보유분이 남았다면 출금 기한만 기억해 주세요."],
      next:"남은 보유분이 있으면 2027-01-06 전에 출금해 주세요",
      checks:["업비트 DNT·HBD 보유 확인"], files:[], links:[]},
 
     {id:"f20", cat:"finance", e:"🎠", status:"done",
-     t:"거제 아동 문화·관광 체험카드 사용", sub:"사용 완료 (2026-12-08 사용자 확인)",
+     t:"거제 아동 문화·관광 체험카드 사용", sub:"잔액까지 사용 완료 (2026-12-09 사용자 확인)",
      det:["12/6에 사용처를 물으셔서 거제시 체험카드 가맹점 342곳을 확인해 안내했어요.",
-          "12/8 사용자 확인으로 카드 사용을 마쳤어요. 12/15 잔액 소멸은 더 챙기지 않아요(남은 잔액은 따로 확인하지 않았어요)."],
+          "12/8에 이어 12/9에는 잔액까지 모두 사용 완료를 확인했어요. 12/15 잔액 소멸은 더 챙기지 않아요."],
      checks:[], files:[],
      links:[{label:"거제 체험카드 가맹점 조회", url:"https://geoje.dvous.or.kr/shops"}]},
 
@@ -1314,11 +1348,11 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      checks:[], files:[], links:[]},
 
     {id:"i10", cat:"interest", e:"🏆", status:"waiting", due:"2026-12-28", dueLabel:" 발표 예정",
-     t:"사학연금 ESG경영 콘텐츠 공모전 제출", sub:"12/2 15:25 제출 · 접수 회신 6일째 대기 (발표 D-20)",
+     t:"사학연금 ESG경영 콘텐츠 공모전 제출", sub:"12/2 15:25 제출 · 접수 회신 7일째 대기 (발표 D-19)",
      det:["2026-12-02 15:25 네이버 메일에서 esg@tp.or.kr로 작품을 보냈고, 보낸메일함에서 정상 발송된 것을 확인했어요.",
           "낸 작품은 《폐현수막, 비 오는 날의 우산이 되다》 4컷 포스터(환경 분야)와 공모신청서·저작권동의서·개인정보동의서예요.",
-          "마감은 12/9 18:00이지만 이미 접수했으니 남은 건 접수 확인 회신이에요. 오늘 12/8 아침 재스캔에서도 회신은 없었어요(제출 6일째, 스팸함 포함 tp.or.kr 검색 0건).",
-          "1차 공단 직원 투표 12/14~15, 최종 발표는 12/28로 안내됐어요(오늘 기준 D-20)."],
+          "마감은 12/9 18:00이지만 이미 접수했으니 남은 건 접수 확인 회신이에요. 오늘 12/9 아침 재스캔에서도 회신은 없었어요(제출 7일째, 스팸함 포함 tp.or.kr 검색 0건).",
+          "1차 공단 직원 투표 12/14~15, 최종 발표는 12/28로 안내됐어요(오늘 기준 D-19)."],
      next:"접수 확인 회신이 오면 알려 드려요. 12/28 발표 전까지 따로 하실 일은 없어요",
      checks:["접수 확인 회신 확인"], files:[], links:[]},
 
@@ -1336,9 +1370,42 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      det:["12/4 통영시 제11기 SNS 서포터즈(~12/14)와 병무청 제5기 공정병역 국민모니터단(~12/21) 지원서 초안을 PDF·한글 파일로 만들어 두었어요.",
           "통영시는 인적사항·자기소개·콘텐츠 계획·대표 글까지 채웠고, 블로그 이웃 수·최근 3개월 방문자 수·전공·촬영 장비·구독 중인 통영시 SNS·경력 증빙이 빈칸이에요. 자필 서명 후 스캔해 제출하면 돼요.",
           "병무청은 모든 항목과 동의서 체크를 마쳤고 자필 서명만 남았어요.",
-          "통영시 마감이 12/14로 먼저라 그쪽부터 챙기고 있어요(오늘 기준 D-6). 병무청 마감 12/21은 D-13예요."],
+          "통영시 마감이 12/14로 먼저라 그쪽부터 챙기고 있어요(오늘 기준 D-5). 병무청 마감 12/21은 D-12예요."],
      next:"빈칸 정보와 서명만 주시면 통영시부터 제출까지 도와드려요",
      checks:["통영시 자필 서명·제출","병무청 자필 서명·제출"], files:[], links:[]},
+
+    /* ───────── 12/9에 새로 드러난 일 ─────── */
+    {id:"i13", cat:"interest", e:"🚦", status:"due", due:"2026-12-11", dueLabel:" 접수 마감",
+     t:"충남 교통안전 콘텐츠 공모전", sub:"마감 12/11 18:00 (D-2) · 포스터 A/B안 선택 대기",
+     det:["충남 교통안전 콘텐츠 공모전 마감이 12/11 18:00이에요(오늘 기준 D-2).",
+          "포스터 시안을 두 가지로 만들어 두었어요 — A안은 어르신 보행 안전, B안은 야간 시인성 강조예요.",
+          "어느 안으로 낼지 정해 주시면 제출 서식에 맞춰 정리하고 접수까지 이어갈게요."],
+     next:"A안·B안 중 하나만 골라 주시면 바로 접수 준비해요",
+     checks:["포스터 A/B 선택","접수 완료"], files:[], links:[]},
+
+    {id:"i14", cat:"interest", e:"🖼️", status:"waiting", due:"2026-12-18", dueLabel:" 결과 확인",
+     t:"밀양아리랑대축제 AI 포스터 B안", sub:"접수 완료 · 12/18 10:00 결과 확인 (D-9)",
+     det:["밀양아리랑대축제 AI 포스터 공모에 B안으로 접수했어요.",
+          "접수는 끝났고, 12/18 10:00에 결과를 확인하면 돼요(오늘 기준 D-9).",
+          "결과가 나오면 바로 알려 드릴게요."],
+     next:"12/18 10:00 결과 확인",
+     checks:["결과 확인"], files:[], links:[]},
+
+    {id:"i15", cat:"interest", e:"🍽️", status:"waiting", due:"2026-12-18", dueLabel:" 재탐색 예정",
+     t:"거제 압구정화로구이 체험단", sub:"일정상 보류 · 12/18 여행 후 재탐색",
+     det:["거제 압구정화로구이 체험단은 다낭 여행(12/12~16)과 일정이 겹쳐 지금은 보류로 두었어요.",
+          "12/18 10:00부터 여행 후 일정으로 다시 찾아볼게요.",
+          "그 전에 방문 가능한 날짜가 정해지면 알려 주세요."],
+     next:"12/18 이후 다시 찾아볼게요",
+     checks:[], files:[], links:[]},
+
+    {id:"f24", cat:"finance", e:"🔧", status:"done",
+     t:"불빗 12/11 새벽 전면 점검", sub:"열린 포지션 없음 확인 · 12/10 리마인드 정리",
+     det:["불빗이 12/11(금) 01:00~05:00 KST에 전면 점검을 한다고 공지했어요. 점검 중 변동성 손실·청산은 보상하지 않는다고 안내했어요.",
+          "12/9에 열린 포지션이 없다는 것을 확인해 주셔서 12/10 20:00 정리 리마인드는 지웠어요.",
+          "12/3 청산 이후 남은 잔액과 재거래 여부는 따로 정해지지 않았어요."],
+     next:"끝난 건이에요",
+     checks:[], files:[], links:[]},
 
     /* ───────── 직무·참고 ───────── */
     {id:"c1", cat:"career", e:"💼", status:"waiting",
@@ -1346,7 +1413,15 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
      det:["지금은 채용 공고를 따로 추적하고 있지 않아요. 급여·호봉 분석(2023~2026 30호봉)과 AI 업무 활용 정리는 해 두었어요.",
           "원하시면 희망 직무·지역·연봉 기준을 받아 매일 아침 브리핑에 공고를 붙여 드릴게요."],
      next:"조건 네 가지만 알려 주시면 바로 등록해요",
-     checks:["채용 공고 추적 등록"], files:[], links:[]}
+     checks:["채용 공고 추적 등록"], files:[], links:[]},
+
+    {id:"c2", cat:"career", e:"📑", status:"waiting",
+     t:"취업규칙·급여 별표 열람요청서", sub:"초안 작성 완료 · 인사팀 발송 여부 대기",
+     det:["취업규칙과 급여 별표 4종을 열람·교부 요청하는 문서 초안을 작성해 두었어요.",
+          "회사 내부 문건의 내용·사번·생년월일 같은 정보는 이 대시보드에 담지 않았어요.",
+          "인사팀에 낼지 정해 주시면 제출 형식에 맞춰 다듬어 드릴게요."],
+     next:"인사팀 발송 여부를 알려 주세요",
+     checks:["인사팀 발송"], files:[], links:[]}
   ];
 
   /* ── helpers ─────────────────────────── */
@@ -1609,21 +1684,26 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     sheetTitle.textContent = "오늘의 세 가지";
     sheetSub.textContent = "알랑이 오늘 먼저 챙길 것만 골랐어요";
 
-    var urgent = ITEMS.filter(function(i){ return i.status === "due" && dday(i.due) !== null; })
+    var urgent = ITEMS.filter(function(i){ var n = dday(i.due); return n !== null && n >= 0 && n <= 7 && i.status !== "done"; })
                       .sort(function(a,b){ return dday(a.due) - dday(b.due); })
                       .slice(0,3);
 
-    var pills = '<span class="pill p-dday soon">' + (dday(urgent[0] ? urgent[0].due : null) !== null ? ddayText(dday(urgent[0].due)) : "") + '</span>';
+    var todayCoupons = couponList().filter(function(c){ return c.status === "available" && dday(c.due) === 0; });
+
+    var pills = '<span class="pill p-dday soon">' + (todayCoupons.length ? "D-DAY" : (urgent[0] ? ddayText(dday(urgent[0].due)) : "오늘")) + '</span>';
     pills += '<span class="pill p-auto">자동 루틴 ' + counts.auto + '건 가동 중</span>';
     sheetPills.innerHTML = pills;
 
     var body = '<div class="sheet-sec"><h4>먼저 이것부터</h4><ul>';
+    todayCoupons.forEach(function(c){
+      body += '<li><b>' + esc(c.name) + '</b> · 오늘까지(D-DAY)<br>기프티콘 바코드를 열어 지금 쓰세요</li>';
+    });
     urgent.forEach(function(i){
       body += '<li><b>' + esc(i.t) + '</b> · ' + ddayText(dday(i.due)) + '<br>' + esc(i.next) + '</li>';
     });
     body += '</ul></div>';
-    body += '<div class="sheet-sec"><h4>알랑이 알아서 하는 일</h4><div class="next-box">아침 09:00 브리핑 · 10:30 출석체크 알림 · 5분마다 셋톡 확인 · 6시간마다 조용한 점검 · 오늘 10:00 CoinEx 알림 · 12/12 09:30 환불 확인 · 12/11 20:50 체크인 · 12/21 가계부 정산</div></div>';
-    body += '<div class="sheet-sec"><h4>말씀만 주시면 되는 일</h4><ul><li>메가커피 ICE 아메리카노가 12/9 만료라 오늘 한 잔(D-1)</li><li>다낭 사전좌석을 유료로 미리 잡을지, 12/11 체크인 때 무료로 시도할지</li><li>통영시 서포터즈 빈칸 정보·자필 서명(12/14 마감, D-6)</li><li>CoinEx 잔액 출금 여부(12/22 마감, D-14)</li><li>미래에셋 디지털엑스 자산현황 메일 열람 동의(스팸함 도착)</li><li>GitHub testnet-faucet 앱·페이스북 패스키·바이낸스 새 IP 로그인 본인 확인</li><li>불빗 청산 후 잔액 확인과 재거래 여부</li><li>미리알림 권한 다시 켜기·IBK 결제일 23일 변경</li></ul></div>';
+    body += '<div class="sheet-sec"><h4>알랑이 알아서 하는 일</h4><div class="next-box">아침 09:00 브리핑 · 10:30 출석체크 알림 · 5분마다 셋톡 확인(401로 잠시 멈춤) · 6시간마다 조용한 점검 · 12/11 20:50 진에어 체크인 · 12/12 09:30 Jobescape 환불 확인 · 12/21 가계부 정산</div></div>';
+    body += '<div class="sheet-sec"><h4>말씀만 주시면 되는 일</h4><ul><li>충남 교통안전 공모전 포스터 A/B안 선택(12/11 18:00 마감, D-2)</li><li>다낭 사전좌석을 유료로 미리 잡을지, 12/11 체크인 때 무료로 시도할지</li><li>통영시 서포터즈 빈칸 정보·자필 서명(12/14 마감, D-5)</li><li>CoinEx 잔액 출금 여부(12/22 마감, D-13)</li><li>취업규칙·급여 별표 열람요청서 인사팀 발송 여부</li><li>셋톡 새 초대 링크</li><li>미래에셋 디지털엑스 자산현황 메일 열람 동의(스팸함 도착)</li><li>GitHub testnet-faucet 앱·페이스북 패스키·바이낸스 새 IP 로그인 본인 확인</li><li>미리알림 권한 다시 켜기·IBK 결제일 23일 변경</li></ul></div>';
     sheetBody.innerHTML = body;
     openSheet();
   }
@@ -1889,6 +1969,36 @@ html[data-theme="dark"] .coup-del{background:rgba(0,0,0,.2);border-color:rgba(25
     if(pc) pc.textContent = st.avail + "장";
     var dc = document.getElementById("d-coupon");
     if(dc) dc.textContent = st.avail;
+
+    /* 오늘까지인 쿠폰이 있으면 맨 위와 쿠폰함 상단에 알림을 띄운다 */
+    var today = couponList().filter(function(c){ return c.status === "available" && dday(c.due) === 0; });
+    var ban = document.getElementById("ddayBanner");
+    if(ban){
+      if(today.length){
+        ban.hidden = false;
+        document.getElementById("ddayTitle").textContent = "오늘까지 · " + today[0].name;
+        document.getElementById("ddaySub").textContent = (today.length > 1 ? "외 " + (today.length - 1) + "장 · " : "") + "기프티콘 바코드를 열어 지금 쓰세요";
+      } else {
+        ban.hidden = true;
+      }
+    }
+    var alert = document.getElementById("coupAlert");
+    if(alert){
+      var doneToday = couponList().filter(function(c){ return c.status === "used" && dday(c.due) === 0; });
+      if(today.length){
+        alert.hidden = false;
+        alert.classList.remove("is-done");
+        alert.textContent = "🔥 오늘까지 · " + today.map(function(c){ return c.name; }).join(" · ") + " — 기프티콘 바코드를 지금 열어 쓰세요.";
+      } else if(doneToday.length){
+        alert.hidden = false;
+        alert.classList.add("is-done");
+        alert.textContent = "✓ 오늘까지였던 " + doneToday.map(function(c){ return c.name; }).join(" · ") + " — 사용 완료로 표시했어요.";
+      } else {
+        alert.hidden = true;
+        alert.classList.remove("is-done");
+        alert.textContent = "";
+      }
+    }
   }
 
   function showCoupons(){
