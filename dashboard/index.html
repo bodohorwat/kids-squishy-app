@@ -1571,7 +1571,7 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     if(!iso) return null;
     var p = iso.split("-").map(Number);
     var d = new Date(p[0], p[1]-1, p[2]); d.setHours(0,0,0,0);
-    return Math.round((d - TODAY)/86400000);
+    return Math.round((d - TODAY)/(24*60*60*1000));
   }
   function ddayText(n){
     if(n === null) return "";
