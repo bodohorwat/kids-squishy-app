@@ -496,6 +496,45 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
 .btn-ghost{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
 .btn-primary{background:var(--ink);color:var(--surface);box-shadow:0 8px 20px rgba(120,90,60,.18)}
 .updated{margin-top:6px;font-size:11.5px;color:var(--ink-3)}
+/* ── 항목 진행 상태 조절 ─────────────────── */
+.p-hold{background:var(--lilac);color:var(--lilac-ink)}
+.p-cancel{background:var(--coral);color:var(--coral-ink)}
+.p-confirm{background:var(--sky);color:var(--sky-ink)}
+.p-del{background:var(--line);color:var(--ink-3)}
+.item.is-deleted{opacity:.72}
+.item.is-muted .item-title{color:var(--ink-2)}
+.item-memo{margin:5px 0 0;font-size:11.8px;line-height:1.45;color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line);border-radius:9px;padding:4px 8px}
+.item-memo[hidden]{display:none}
+.ctrl{margin-top:16px;padding:13px 13px 14px;border-radius:20px;background:var(--surface-2);border:1px solid var(--line)}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctrl-title{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.ctrl-when{font-size:11px;font-weight:700;color:var(--ink-3)}
+.ctrl-note{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--coral-ink);line-height:1.5}
+.ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.ctrl-grid-2{grid-template-columns:repeat(2,1fr)}
+.ctrl-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 4px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);font-size:12.8px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);touch-action:manipulation;transition:transform .12s ease,background .16s ease,border-color .16s ease,color .16s ease}
+.ctrl-btn .ic{font-size:14px;line-height:1}
+.ctrl-btn:active{transform:scale(.96)}
+.ctrl-btn:focus-visible{outline:2px solid #C9B896;outline-offset:2px}
+.ctrl-btn:disabled{opacity:.42;cursor:default}
+.ctrl-btn[aria-pressed="true"]{background:var(--mint);border-color:var(--mint-line);color:var(--mint-ink)}
+.ctrl-btn.confirm[aria-pressed="true"]{background:var(--sky);border-color:var(--sky-line);color:var(--sky-ink)}
+.ctrl-btn.hold[aria-pressed="true"]{background:var(--lilac);border-color:var(--lilac-line);color:var(--lilac-ink)}
+.ctrl-btn.canceled[aria-pressed="true"]{background:var(--coral);border-color:var(--coral-line);color:var(--coral-ink)}
+.ctrl-btn.delete{color:var(--coral-ink)}
+.ctrl-btn.c-restore{background:var(--mint);border-color:var(--mint-line);color:var(--mint-ink)}
+.ctrl-memo{margin-top:9px}
+.ctrl-memo input{width:100%;min-height:44px;padding:10px 12px;border-radius:13px;background:var(--surface);border:1.5px solid var(--line);font-size:13px;color:var(--ink);outline:none}
+.ctrl-memo input::placeholder{color:var(--ink-3)}
+.ctrl-memo input:focus{border-color:#D8C6AC;box-shadow:0 0 0 4px rgba(214,190,155,.18)}
+.ctrl-confirm{margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--coral);border:1px solid var(--coral-line);display:flex;flex-direction:column;gap:9px}
+.ctrl-confirm[hidden]{display:none}
+.ctrl-confirm span{font-size:12.8px;font-weight:800;color:var(--coral-ink);line-height:1.45}
+.ctrl-confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctrl-btn.c-danger{background:var(--coral-ink);border-color:var(--coral-ink);color:#FFF9F4}
+.ctrl-btn.c-quiet{background:var(--surface)}
+.mini-btn.is-armed{background:var(--coral);border-color:var(--coral-line);color:var(--coral-ink)}
+@media (max-width:359px){.ctrl-grid{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -705,7 +744,8 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     <a class="link-item" href="https://blog.naver.com/cheolist" target="_blank" rel="noopener">블로그 하루하루</a>
     <button class="mini-btn" id="resetChecks">체크 기록 지우기</button>
     <button class="mini-btn" id="resetCoupons">쿠폰 사용 표시 지우기</button>
-    <span>체크 표시는 이 브라우저에만 저장돼요.</span>
+    <button class="mini-btn" id="resetOverrides">진행 상태 변경 지우기</button>
+    <span>체크 표시·진행 상태 변경은 이 브라우저에만 저장돼요.</span>
   </div>
 </aside>
 
@@ -761,8 +801,11 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     due:{label:"🔥 기한 임박", cls:"p-due"},
     auto:{label:"🔄 자동 실행 중", cls:"p-auto"},
     waiting:{label:"⏳ 내 차례 대기", cls:"p-wait"},
-    done:{label:"✅ 완료·정착", cls:"p-done"}
+    done:{label:"✅ 완료·정착", cls:"p-done"},
+    hold:{label:"⏸️ 보류", cls:"p-hold"},
+    canceled:{label:"🚫 취소", cls:"p-cancel"}
   };
+  var SHORT = {due:"기한 임박", auto:"자동 실행", waiting:"대기", done:"완료", hold:"보류", canceled:"취소"};
   var CATS = {
     routine:{label:"자동 루틴·알림", color:"#7FB14E"},
     shopping:{label:"쇼핑·택배·반품", color:"#9A86C4"},
@@ -2308,6 +2351,47 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){}
   }
 
+  /* ── 항목 진행 상태 override — 기존 체크리스트 키(allang.office.v1)와 분리된 전용 키 ── */
+  var OV_KEY = "alrang_item_overrides_v1";
+  var overrides = {};
+  try{
+    var ovRaw = localStorage.getItem(OV_KEY);
+    if(ovRaw){
+      var ovParsed = JSON.parse(ovRaw);
+      if(ovParsed && typeof ovParsed === "object" && !Array.isArray(ovParsed)) overrides = ovParsed;
+    }
+  }catch(e){}
+
+  function saveOverrides(){
+    try{ localStorage.setItem(OV_KEY, JSON.stringify(overrides)); }catch(e){}
+  }
+  function ovOf(id){
+    var o = overrides[id];
+    return (o && typeof o === "object") ? o : null;
+  }
+  function effStatus(it){
+    var o = ovOf(it.id);
+    return (o && o.status) ? o.status : it.status;
+  }
+  function isDeleted(it){ var o = ovOf(it.id); return !!(o && o.deleted); }
+  function isConfirmed(it){ var o = ovOf(it.id); return !!(o && o.confirmed); }
+  function hasOverride(it){
+    var o = ovOf(it.id);
+    return !!(o && (o.status || o.confirmed || o.deleted || o.memo));
+  }
+  function stamp(id, patch){
+    var o = overrides[id];
+    if(!o || typeof o !== "object") o = overrides[id] = {};
+    for(var k in patch){
+      if(!Object.prototype.hasOwnProperty.call(patch, k)) continue;
+      if(patch[k] === undefined || patch[k] === null) delete o[k]; else o[k] = patch[k];
+    }
+    if(o.confirmedAt && !o.confirmed) delete o.confirmedAt;
+    o.updatedAt = new Date().toISOString();
+    if(!o.status && !o.confirmed && !o.deleted && !o.memo) delete overrides[id];
+    saveOverrides();
+  }
+
   var TODAY = (function(){
     var d = new Date(); d.setHours(0,0,0,0);
     var base = new Date(2026,11,6); base.setHours(0,0,0,0);
@@ -2344,17 +2428,49 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     return {n:n, total:it.checks.length};
   }
 
-  var counts = {
-    all: ITEMS.length,
-    due: ITEMS.filter(function(i){return i.status==="due";}).length,
-    auto: ITEMS.filter(function(i){return i.auto===true;}).length,
-    waiting: ITEMS.filter(function(i){return i.status==="waiting";}).length,
-    done: ITEMS.filter(function(i){return i.status==="done";}).length,
-    routine: ITEMS.filter(function(i){return i.cat==="routine";}).length,
-    finance: ITEMS.filter(function(i){return i.cat==="finance";}).length,
-    shopping: ITEMS.filter(function(i){return i.cat==="shopping";}).length,
-    interest: ITEMS.filter(function(i){return i.cat==="interest"||i.cat==="career";}).length
-  };
+  function computeCounts(){
+    var live = ITEMS.filter(function(i){ return !isDeleted(i); });
+    var by = function(st){ return live.filter(function(i){ return effStatus(i) === st; }).length; };
+    var inCat = function(it, c){
+      if(c === "interest") return it.cat === "interest" || it.cat === "career";
+      return it.cat === c;
+    };
+    return {
+      all: live.length,
+      due: by("due"),
+      auto: by("auto"),
+      waiting: by("waiting"),
+      done: by("done"),
+      hold: by("hold"),
+      canceled: by("canceled"),
+      deleted: ITEMS.filter(isDeleted).length,
+      confirmed: live.filter(isConfirmed).length,
+      routine: live.filter(function(i){ return inCat(i, "routine"); }).length,
+      finance: live.filter(function(i){ return inCat(i, "finance"); }).length,
+      shopping: live.filter(function(i){ return inCat(i, "shopping"); }).length,
+      interest: live.filter(function(i){ return inCat(i, "interest"); }).length
+    };
+  }
+  var counts = computeCounts();
+
+  function syncCounts(){
+    counts = computeCounts();
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var k = el.getAttribute("data-count");
+      if(counts[k] !== undefined) el.textContent = counts[k];
+    });
+    var setTxt = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; };
+    setTxt("d-all", counts.all);
+    setTxt("d-due", counts.due);
+    setTxt("d-wait", counts.waiting);
+    setTxt("d-done", counts.done);
+    setTxt("d-routine", counts.routine);
+    setTxt("d-finance", counts.finance);
+    setTxt("d-shopping", counts.shopping);
+    setTxt("d-interest", counts.interest);
+    setTxt("heroLine", "지금 " + counts.all + "가지를 챙기고 있어요");
+    if(chipsEl) buildChips();
+  }
 
   /* ── state ───────────────────────────── */
   var view = {cat:"all", status:"all", q:""};
@@ -2363,8 +2479,12 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     {k:"due", label:"🔥 D-Day 임박"},
     {k:"auto", label:"🔄 자동 실행중"},
     {k:"waiting", label:"⏳ 내 액션 대기"},
-    {k:"done", label:"✅ 완료·정착"}
+    {k:"done", label:"✅ 완료·정착"},
+    {k:"hold", label:"⏸️ 보류"},
+    {k:"canceled", label:"🚫 취소"},
+    {k:"deleted", label:"🗑️ 삭제됨"}
   ];
+  var CHIP_COUNTS = {hold:true, canceled:true, deleted:true};
 
   var grid = document.getElementById("grid");
   var chipsEl = document.getElementById("chips");
@@ -2378,8 +2498,9 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
       var b = document.createElement("button");
       b.className = "chip";
       b.type = "button";
+      b.setAttribute("data-chip", c.k);
       b.setAttribute("aria-pressed", String(view.status === c.k));
-      b.textContent = c.label;
+      b.textContent = c.label + (CHIP_COUNTS[c.k] ? " (" + (counts[c.k] || 0) + ")" : "");
       b.addEventListener("click", function(){
         view.status = c.k; buildChips(); render(); setTabForState();
       });
@@ -2392,9 +2513,15 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
       if(view.cat === "interest"){ if(it.cat !== "interest" && it.cat !== "career") return false; }
       else if(it.cat !== view.cat) return false;
     }
-    if(view.status !== "all" && it.status !== view.status) return false;
+    if(view.status === "deleted"){
+      if(!isDeleted(it)) return false;
+    } else {
+      if(isDeleted(it)) return false;
+      if(view.status !== "all" && effStatus(it) !== view.status) return false;
+    }
     if(view.q){
-      var hay = [it.t, it.sub, it.det.join(" "), (it.checks||[]).join(" "), CATS[it.cat].label].join(" ").toLowerCase();
+      var o = ovOf(it.id);
+      var hay = [it.t, it.sub, it.det.join(" "), (it.checks||[]).join(" "), CATS[it.cat].label, (o && o.memo) || ""].join(" ").toLowerCase();
       var words = view.q.toLowerCase().split(/\s+/).filter(Boolean);
       for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i]) === -1) return false; }
     }
@@ -2402,8 +2529,11 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
   }
 
   function sortItems(a,b){
-    var order = {due:0, auto:1, waiting:2, done:3};
-    var oa = order[a.status], ob = order[b.status];
+    var order = {due:0, auto:1, waiting:2, hold:3, done:4, canceled:5};
+    var sa = isDeleted(a) ? "canceled" : effStatus(a), sb = isDeleted(b) ? "canceled" : effStatus(b);
+    var oa = order[sa], ob = order[sb];
+    if(oa === undefined) oa = 5;
+    if(ob === undefined) ob = 5;
     if(oa !== ob) return oa - ob;
     var da = dday(a.due), db = dday(b.due);
     if(da !== null && db !== null && da !== db) return da - db;
@@ -2417,11 +2547,17 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     listCount.textContent = list.length + "개";
     grid.innerHTML = "";
     emptyEl.hidden = list.length > 0;
+    emptyEl.textContent = view.status === "deleted"
+      ? "삭제된 항목이 없어요. 항목을 열어 ‘삭제’를 누르면 여기에 모여요."
+      : "찾는 항목이 없어요. 검색어를 바꾸거나 필터를 풀어 보세요.";
 
     list.forEach(function(it){
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "item";
+      var eff = effStatus(it);
+      var o = ovOf(it.id);
+      var del = !!(o && o.deleted);
+      card.className = "item" + (del ? " is-deleted" : "") + ((eff === "hold" || eff === "canceled") ? " is-muted" : "");
       card.setAttribute("data-id", it.id);
       card.setAttribute("aria-label", it.t + " 상세 보기");
 
@@ -2437,8 +2573,11 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
 
       var html = '<div class="item-top"><span class="item-title">' + esc(it.t) + '</span></div>';
       html += '<p class="item-sub">' + esc(it.sub) + '</p>';
+      html += '<p class="item-memo"' + (o && o.memo ? '' : ' hidden') + '>' + (o && o.memo ? '📝 ' + esc(o.memo) : '') + '</p>';
       html += '<div class="item-foot">';
-      html += '<span class="pill ' + STATUS[it.status].cls + '">' + STATUS[it.status].label + '</span>';
+      html += '<span class="pill ' + STATUS[eff].cls + '">' + STATUS[eff].label + '</span>';
+      if(o && o.confirmed) html += '<span class="pill p-confirm">✓ 확인함</span>';
+      if(del) html += '<span class="pill p-del">🗑️ 삭제됨</span>';
       if(d !== null) html += '<span class="pill p-dday ' + ddayClass(d) + '">' + ddayText(d) + '</span>';
       html += '<span class="cat-dot" style="background:' + dop.color + '" title="' + dop.label + '"></span><span style="font-size:10.8px;color:var(--ink-3);font-weight:700">' + dop.label + '</span>';
       if(p) html += '<span class="mini-progress">' + p.n + '/' + p.total + '<span class="bar"><i style="width:' + Math.round(p.n/p.total*100) + '%"></i></span></span>';
@@ -2483,20 +2622,178 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* ── 항목 진행 상태 조절 (상세 시트) ─── */
+  function fmtWhen(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return "";
+    var hh = String(d.getHours()); if(hh.length < 2) hh = "0" + hh;
+    var mm = String(d.getMinutes()); if(mm.length < 2) mm = "0" + mm;
+    return (d.getMonth()+1) + "/" + d.getDate() + " " + hh + ":" + mm;
+  }
+
+  function sheetPillsHtml(it){
+    var eff = effStatus(it);
+    var o = ovOf(it.id);
+    var d = dday(it.due);
+    var pills = '<span class="pill ' + STATUS[eff].cls + '">' + STATUS[eff].label + '</span>';
+    if(eff !== it.status) pills += '<span class="pill" style="background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line)">원래 ' + STATUS[it.status].label + '</span>';
+    if(o && o.confirmed) pills += '<span class="pill p-confirm">✓ 확인함' + (o.confirmedAt ? ' · ' + fmtWhen(o.confirmedAt) : '') + '</span>';
+    if(o && o.deleted) pills += '<span class="pill p-del">🗑️ 삭제됨</span>';
+    pills += '<span class="pill" style="background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)">' + CATS[it.cat].label + '</span>';
+    if(d !== null) pills += '<span class="pill p-dday ' + ddayClass(d) + '">' + ddayText(d) + (it.dueLabel || ' 마감') + '</span>';
+    if(it.auto) pills += '<span class="pill p-auto">알림 자동 실행</span>';
+    return pills;
+  }
+
+  function ctrlHtml(it){
+    var o = ovOf(it.id);
+    var eff = effStatus(it);
+    var del = !!(o && o.deleted);
+    var onC = !!(o && o.confirmed);
+    var hasOv = hasOverride(it);
+    var memo = (o && o.memo) || "";
+    var h = '<div class="ctrl" id="itemCtrl">';
+    h += '<div class="ctrl-head"><span class="ctrl-title">진행 상태 조절</span>';
+    if(o && o.updatedAt) h += '<span class="ctrl-when">' + fmtWhen(o.updatedAt) + ' 바꿈</span>';
+    h += '</div>';
+    if(del){
+      h += '<p class="ctrl-note">🗑️ 삭제된 항목이에요. 복구하면 목록에 다시 나타나요.</p>';
+      h += '<div class="ctrl-grid ctrl-grid-2">';
+      h += '<button type="button" class="ctrl-btn c-restore" data-act="restore"><span class="ic">♻️</span>복구</button>';
+      h += '<button type="button" class="ctrl-btn reset" data-act="reset" aria-pressed="false"><span class="ic">↩️</span>원래대로</button>';
+      h += '</div>';
+    } else {
+      var btn = function(act, ic, label, on, extra, dis){
+        return '<button type="button" class="ctrl-btn ' + act + (extra ? ' ' + extra : '') + '" data-act="' + act + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (dis ? ' disabled' : '') + '><span class="ic">' + ic + '</span>' + label + '</button>';
+      };
+      h += '<div id="ctrlActions">';
+      h += '<div class="ctrl-grid">';
+      h += btn("confirm", "✓", onC ? "확인함" : "확인", onC);
+      h += btn("done", "✅", "완료", eff === "done");
+      h += btn("hold", "⏸️", "보류", eff === "hold");
+      h += btn("canceled", "🚫", "취소", eff === "canceled");
+      h += btn("delete", "🗑️", "삭제", false, "delete");
+      h += btn("reset", "↩️", "원래대로", false, "reset", !hasOv);
+      h += '</div>';
+      h += '<div class="ctrl-memo"><input type="text" id="itemMemo" maxlength="120" placeholder="진행 메모 (예: 1/3에 다시 확인)" value="' + esc(memo) + '" aria-label="진행 메모"></div>';
+      h += '</div>';
+      h += '<div class="ctrl-confirm" id="delConfirm" hidden><span>정말 삭제할까요? 기본 목록에서 숨겨요.</span><div class="ctrl-confirm-btns">';
+      h += '<button type="button" class="ctrl-btn c-quiet" data-act="del-cancel">취소</button>';
+      h += '<button type="button" class="ctrl-btn c-danger" data-act="del-ok">삭제</button>';
+      h += '</div></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function bindCtrl(it){
+    var ctrl = document.getElementById("itemCtrl");
+    if(!ctrl) return;
+    ctrl.querySelectorAll("[data-act]").forEach(function(b){
+      b.addEventListener("click", function(){ applyCtrlAct(it, b.getAttribute("data-act")); });
+    });
+    var memo = document.getElementById("itemMemo");
+    if(memo){
+      memo.addEventListener("input", function(){
+        var v = memo.value.trim().slice(0, 120);
+        var o = ovOf(it.id);
+        if(v){ if(!o || o.memo !== v) stamp(it.id, {memo: v}); }
+        else if(o && o.memo){ stamp(it.id, {memo: undefined}); }
+        else return;
+        var cardMemo = document.querySelector('.item[data-id="' + it.id + '"] .item-memo');
+        if(cardMemo){ cardMemo.textContent = v ? "📝 " + v : ""; cardMemo.hidden = !v; }
+      });
+      memo.addEventListener("change", function(){ render(); });
+    }
+  }
+
+  function refreshItemSheet(it){
+    sheetPills.innerHTML = sheetPillsHtml(it);
+    var old = document.getElementById("itemCtrl");
+    if(old){
+      var holder = document.createElement("div");
+      holder.innerHTML = ctrlHtml(it);
+      old.parentNode.replaceChild(holder.firstChild, old);
+    }
+    bindCtrl(it);
+  }
+
+  function setItemStatus(it, key){
+    var o = ovOf(it.id);
+    var cur = effStatus(it);
+    if(cur === key){
+      if(o && o.status){
+        stamp(it.id, {status: undefined});
+        toast("원래 상태로 되돌렸어요");
+      } else {
+        toast("이미 " + SHORT[key] + " 상태예요");
+      }
+      return;
+    }
+    if(it.status === key){
+      stamp(it.id, {status: undefined});
+      toast("원래 상태로 되돌렸어요");
+      return;
+    }
+    stamp(it.id, {status: key});
+    toast(SHORT[key] + " 상태로 바꿨어요");
+  }
+
+  function toggleConfirm(it){
+    var o = ovOf(it.id);
+    if(o && o.confirmed){
+      stamp(it.id, {confirmed: undefined, confirmedAt: undefined});
+      toast("확인 표시를 지웠어요");
+    } else {
+      stamp(it.id, {confirmed: true, confirmedAt: new Date().toISOString()});
+      toast("확인함으로 표시했어요");
+    }
+  }
+
+  function applyCtrlAct(it, act){
+    if(act === "confirm"){
+      toggleConfirm(it);
+      refreshItemSheet(it); render(); syncCounts();
+    } else if(act === "done" || act === "hold" || act === "canceled"){
+      setItemStatus(it, act);
+      refreshItemSheet(it); render(); syncCounts();
+    } else if(act === "reset"){
+      delete overrides[it.id];
+      saveOverrides();
+      toast("원래대로 되돌렸어요");
+      refreshItemSheet(it); render(); syncCounts();
+    } else if(act === "restore"){
+      stamp(it.id, {deleted: undefined});
+      toast("복구했어요 — 목록에 다시 나타나요");
+      refreshItemSheet(it); render(); syncCounts();
+    } else if(act === "delete"){
+      var g = document.getElementById("ctrlActions"), cf = document.getElementById("delConfirm");
+      if(g) g.hidden = true;
+      if(cf) cf.hidden = false;
+      var dc = cf ? cf.querySelector('[data-act="del-cancel"]') : null;
+      if(dc) dc.focus();
+    } else if(act === "del-cancel"){
+      var g2 = document.getElementById("ctrlActions"), cf2 = document.getElementById("delConfirm");
+      if(cf2) cf2.hidden = true;
+      if(g2) g2.hidden = false;
+    } else if(act === "del-ok"){
+      stamp(it.id, {deleted: true});
+      render(); syncCounts();
+      closeSheet();
+      toast("삭제했어요 · '삭제됨' 필터에서 복구할 수 있어요");
+    }
+  }
+
   function openItem(it){
     lastFocus = document.activeElement;
     sheetEmoji.textContent = it.e;
     sheetTitle.textContent = it.t;
     sheetSub.textContent = it.sub;
 
-    var d = dday(it.due);
-    var pills = '<span class="pill ' + STATUS[it.status].cls + '">' + STATUS[it.status].label + '</span>';
-    pills += '<span class="pill" style="background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)">' + CATS[it.cat].label + '</span>';
-    if(d !== null) pills += '<span class="pill p-dday ' + ddayClass(d) + '">' + ddayText(d) + (it.dueLabel || ' 마감') + '</span>';
-    if(it.auto) pills += '<span class="pill p-auto">알림 자동 실행</span>';
-    sheetPills.innerHTML = pills;
+    sheetPills.innerHTML = sheetPillsHtml(it);
 
-    var body = "";
+    var body = ctrlHtml(it);
     body += '<div class="sheet-sec"><h4>무슨 일이 있었나요</h4><ul>';
     it.det.forEach(function(line){ body += '<li>' + esc(line) + '</li>'; });
     body += '</ul></div>';
@@ -2546,6 +2843,7 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
         toast(p.n === p.total ? "다 끝냈어요! " + it.t : p.n + "/" + p.total + " 체크했어요");
       });
     }
+    bindCtrl(it);
     openSheet();
   }
 
@@ -2556,7 +2854,7 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     sheetTitle.textContent = "오늘의 세 가지";
     sheetSub.textContent = "알랑이 오늘 먼저 챙길 것만 골랐어요";
 
-    var urgent = ITEMS.filter(function(i){ var n = dday(i.due); return n !== null && n >= 0 && n <= 7 && i.status !== "done"; })
+    var urgent = ITEMS.filter(function(i){ var n = dday(i.due); var s = effStatus(i); return !isDeleted(i) && n !== null && n >= 0 && n <= 7 && s !== "done" && s !== "hold" && s !== "canceled"; })
                       .sort(function(a,b){ return dday(a.due) - dday(b.due); })
                       .slice(0,3);
 
@@ -2672,6 +2970,27 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
     render();
     closeDrawer();
     toast("체크 기록을 지웠어요");
+  });
+
+  var resetOvBtn = document.getElementById("resetOverrides");
+  var resetOvArmed = false, resetOvTimer = null;
+  if(resetOvBtn) resetOvBtn.addEventListener("click", function(){
+    if(!resetOvArmed){
+      resetOvArmed = true;
+      resetOvBtn.textContent = "한 번 더 누르면 모두 원래대로";
+      resetOvBtn.classList.add("is-armed");
+      clearTimeout(resetOvTimer);
+      resetOvTimer = setTimeout(function(){ resetOvArmed = false; resetOvBtn.textContent = "진행 상태 변경 지우기"; resetOvBtn.classList.remove("is-armed"); }, 3500);
+      return;
+    }
+    clearTimeout(resetOvTimer); resetOvArmed = false;
+    resetOvBtn.textContent = "진행 상태 변경 지우기";
+    resetOvBtn.classList.remove("is-armed");
+    overrides = {};
+    saveOverrides();
+    syncCounts(); render();
+    closeDrawer();
+    toast("진행 상태 변경을 모두 되돌렸어요");
   });
 
   /* ── misc ────────────────────────────── */
@@ -2956,23 +3275,8 @@ html[data-theme="dark"] .coup-alert.is-done{background:#28362A;border-color:#344
   });
 
   /* counts into UI */
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var k = el.getAttribute("data-count");
-    if(counts[k] !== undefined) el.textContent = counts[k];
-  });
-  document.getElementById("d-all").textContent = counts.all;
-  document.getElementById("d-due").textContent = counts.due;
-  document.getElementById("d-wait").textContent = counts.waiting;
-  document.getElementById("d-done").textContent = counts.done;
-  document.getElementById("d-routine").textContent = counts.routine;
-  document.getElementById("d-finance").textContent = counts.finance;
-  document.getElementById("d-shopping").textContent = counts.shopping;
-  document.getElementById("d-interest").textContent = counts.interest;
-
-  document.getElementById("heroLine").textContent = "지금 " + counts.all + "가지를 챙기고 있어요";
-
   applyTheme(store.theme || "light");
-  buildChips();
+  syncCounts();
   render();
   setTab(store.tab || "home");
   updateCouponBadges();
